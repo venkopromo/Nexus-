@@ -1,7 +1,7 @@
 {
-  "name": "NEXUS NETOPS 5.0",
-  "short_name": "NEXUS 5.0",
-  "description": "Мрежов контрол, Wi-Fi радар, Nmap порт скенер, Termux агент, стеганография, AES-256 и CLI терминал.",
+  "name": "NEXUS NETOPS 7.0",
+  "short_name": "NEXUS 7.0",
+  "description": "Stealth 0-packet CVE, Tor IP смяна по държави, ARP MITM Guard, Honeypot капан, EXIF Scrubber, OSINT и AES-256 сейф.",
   "lang": "bg",
   "id": "./",
   "start_url": "./index.html",

@@ -10,46 +10,51 @@
 <link rel="manifest" href="./nexus-manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./nexus-icon-192.png">
 <link rel="apple-touch-icon" href="./nexus-icon-192.png">
-<title>NEXUS NETOPS 5.0</title>
+<title>NEXUS NETOPS 7.0</title>
 <style>
-:root{color-scheme:dark;--bg:#070c09;--panel:#0e1812;--panel2:#13241a;--line:#263f31;--g:#35ee91;--cyan:#4be3ff;--muted:#90aa99;--txt:#eff9f2;--amber:#f5c66b;--red:#ff6b6b}
+:root{color-scheme:dark;--bg:#070c09;--panel:#0e1812;--panel2:#13241a;--line:#263f31;--g:#35ee91;--cyan:#4be3ff;--purple:#c084fc;--muted:#90aa99;--txt:#eff9f2;--amber:#f5c66b;--red:#ff6b6b}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 85% -5%,#174229 0,transparent 45%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{position:sticky;top:0;z-index:10;padding:calc(12px + env(safe-area-inset-top)) 15px 11px;background:#070c09ef;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;padding:calc(11px + env(safe-area-inset-top)) 14px 10px;background:#070c09f0;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:var(--g)}
-.tag{font-size:9px;letter-spacing:2px;color:var(--muted)}
-.pills{display:flex;gap:6px;align-items:center}
-.pill{font-size:10px;border:1px solid #286744;border-radius:20px;padding:5px 9px;color:var(--g);white-space:nowrap;font-family:ui-monospace,monospace;background:transparent;cursor:pointer}
+.logo{font-size:22px;font-weight:900;letter-spacing:3px;color:var(--g);cursor:pointer;user-select:none}
+.tag{font-size:9px;letter-spacing:1.8px;color:var(--muted)}
+.pills{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10px;border:1px solid #286744;border-radius:20px;padding:4px 8px;color:var(--g);white-space:nowrap;font-family:ui-monospace,monospace;background:transparent;cursor:pointer}
 .pill.warn{border-color:#6d5726;color:var(--amber)}
+.pill.tor{border-color:#6f3ea8;color:var(--purple)}
+.pill.stealth{border-color:#3a5245;color:var(--muted)}
 .pill.off{border-color:#703333;color:var(--red)}
-main{max-width:860px;margin:auto;padding:15px 14px 108px}
-.hero{padding:18px;border:1px solid #2c5a3b;border-radius:20px;background:linear-gradient(135deg,#13281b,#0b130e);position:relative;overflow:hidden}
-.hero:after{content:"N5";position:absolute;right:12px;top:-22px;font-size:132px;font-weight:900;color:#2be88a0a;pointer-events:none}
+main{max-width:860px;margin:auto;padding:14px 14px 108px}
+.hero{padding:17px;border:1px solid #2c5a3b;border-radius:20px;background:linear-gradient(135deg,#13281b,#0b130e);position:relative;overflow:hidden}
+.hero:after{content:"N7";position:absolute;right:12px;top:-22px;font-size:132px;font-weight:900;color:#2be88a0a;pointer-events:none}
 .eyebrow{font-size:10px;letter-spacing:2px;color:var(--g);font-family:ui-monospace,monospace}
-h1{font-size:22px;margin:7px 0}
+h1{font-size:21px;margin:7px 0}
 .hero p,.muted{color:var(--muted);font-size:12px;line-height:1.55}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:13px}
 @media(min-width:520px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:#09110c;border:1px solid var(--line);border-radius:12px;padding:9px 10px}
-.stat b{display:block;color:var(--g);font-size:15px;font-family:ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat b{display:block;color:var(--g);font-size:14px;font-family:ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stat small{color:var(--muted);font-size:10px}
-.section{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}
 .section h2{font-size:12px;letter-spacing:1.4px;margin:0;color:var(--g);font-family:ui-monospace,monospace}
 .section span{font-size:10px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;text-align:left;color:var(--txt);min-height:102px;cursor:pointer;transition:transform .1s,border-color .15s;position:relative}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;text-align:left;color:var(--txt);min-height:100px;cursor:pointer;transition:transform .1s,border-color .15s;position:relative}
 .tile:hover{border-color:#35ee9177}
 .tile:active{transform:scale(.98)}
-.tile .tag-mini{position:absolute;top:10px;right:10px;font-size:9px;padding:2px 6px;border-radius:6px;background:#10281b;border:1px solid #2b6745;color:var(--cyan);font-family:ui-monospace,monospace}
-.ico{font-size:21px;color:var(--g)}
-.tile b{display:block;font-size:13px;margin:7px 0 3px}
+.tile .tag-mini{position:absolute;top:9px;right:9px;font-size:9px;padding:2px 6px;border-radius:6px;background:#10281b;border:1px solid #2b6745;color:var(--cyan);font-family:ui-monospace,monospace}
+.tile .tag-mini.tor{background:#1f1130;border-color:#6d3fa6;color:var(--purple)}
+.tile .tag-mini.red{background:#2b1111;border-color:#803030;color:var(--red)}
+.ico{font-size:20px;color:var(--g)}
+.tile b{display:block;font-size:13px;margin:6px 0 3px}
 .tile small{font-size:10px;color:var(--muted);line-height:1.38}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:11px 0}
 .card h3{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .badge{font-size:10px;padding:3px 7px;border-radius:8px;background:#102519;border:1px solid #286744;color:var(--g);font-family:ui-monospace,monospace}
 .badge.warn{background:#261f0e;border-color:#785c22;color:var(--amber)}
+.badge.tor{background:#1f1130;border-color:#6d3fa6;color:var(--purple)}
 .badge.bad{background:#281010;border-color:#742c2c;color:var(--red)}
 .view{display:none}
 .view.active{display:block}
@@ -61,14 +66,15 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--g);flex-shrink:0}
 input[type=range]{padding:0;accent-color:var(--g)}
 textarea{min-height:84px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.action,.secondary,.danger{width:100%;border-radius:10px;padding:11px 12px;margin-top:10px;font-weight:800;font-size:13px;cursor:pointer}
+.action,.secondary,.danger,.purple{width:100%;border-radius:10px;padding:11px 12px;margin-top:10px;font-weight:800;font-size:13px;cursor:pointer}
 .action{background:var(--g);color:#05130b;border:0}
 .action:active{opacity:.9}
 .secondary{background:var(--panel2);border:1px solid #2d6945;color:var(--g)}
+.purple{background:#241338;border:1px solid #7d48bd;color:#d8b4fe}
 .danger{background:#241111;border:1px solid #6b2b2b;color:var(--red)}
 .result{white-space:pre-wrap;overflow-wrap:anywhere;background:#07100a;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;font-size:12px;line-height:1.55;color:#d4efdd;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:380px;overflow-y:auto}
 canvas.graph{width:100%;height:125px;background:#060d08;border:1px solid var(--line);border-radius:10px;margin-top:10px;display:block}
-.term-out{min-height:270px;max-height:430px;overflow-y:auto;background:#040805;border:1px solid #255a3b;border-radius:12px;padding:12px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#8ef7be;white-space:pre-wrap;overflow-wrap:anywhere}
+.term-out{min-height:260px;max-height:420px;overflow-y:auto;background:#040805;border:1px solid #255a3b;border-radius:12px;padding:12px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#8ef7be;white-space:pre-wrap;overflow-wrap:anywhere}
 .term-bar{display:flex;gap:8px;margin-top:10px;align-items:center}
 .term-bar span{color:var(--g);font:700 12px ui-monospace,monospace;white-space:nowrap}
 .term-bar input{flex:1;font-family:ui-monospace,monospace}
@@ -84,6 +90,7 @@ canvas.graph{width:100%;height:125px;background:#060d08;border:1px solid var(--l
 .dev-meta{font:11px ui-monospace,monospace;color:var(--muted);line-height:1.5}
 .dev-btns{display:flex;gap:6px;flex-wrap:wrap}
 .dev-btns button{margin:0;padding:6px 10px;font-size:11px;width:auto}
+.totp-big{font:900 32px ui-monospace,monospace;letter-spacing:6px;color:var(--g);text-align:center;padding:14px;background:#07100a;border:1px solid #2b6b45;border-radius:12px;margin-top:10px}
 .install-box{display:none;margin-top:12px}
 .install-box.show{display:block}
 .nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#070e0af5;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:12;backdrop-filter:blur(15px)}
@@ -91,18 +98,59 @@ canvas.graph{width:100%;height:125px;background:#060d08;border:1px solid var(--l
 .nav button span{font-size:17px}
 .nav button.active{color:var(--g)}
 footer{text-align:center;color:#688071;font-size:10px;margin:24px 0}
+
+/* STEALTH CALCULATOR OVERLAY */
+#stealthOverlay{position:fixed;inset:0;z-index:9999;background:#111318;display:none;flex-direction:column;justify-content:flex-end;padding:20px 18px calc(24px + env(safe-area-inset-bottom));font-family:system-ui,sans-serif}
+#stealthOverlay.show{display:flex}
+.calc-wrap{max-width:380px;width:100%;margin:auto}
+.calc-disp{background:#1a1d24;border-radius:16px;padding:24px 18px;text-align:right;font-size:38px;font-weight:600;color:#f3f4f6;margin-bottom:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:none}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.calc-btn{background:#232730;border:0;border-radius:14px;padding:18px 0;font-size:20px;font-weight:600;color:#f3f4f6;cursor:pointer}
+.calc-btn.op{background:#313746;color:#93c5fd}
+.calc-btn.eq{background:#2563eb;color:#fff}
+.calc-btn:active{opacity:.8}
 </style>
 </head>
 <body>
+
+<!-- STEALTH CALCULATOR DISGUISE -->
+<div id="stealthOverlay">
+  <div class="calc-wrap">
+    <div class="calc-disp" id="calcDisp">0</div>
+    <div class="calc-grid">
+      <button class="calc-btn op" data-calc="C">C</button>
+      <button class="calc-btn op" data-calc="DEL">⌫</button>
+      <button class="calc-btn op" data-calc="%">%</button>
+      <button class="calc-btn op" data-calc="/">÷</button>
+      <button class="calc-btn" data-calc="7">7</button>
+      <button class="calc-btn" data-calc="8">8</button>
+      <button class="calc-btn" data-calc="9">9</button>
+      <button class="calc-btn op" data-calc="*">×</button>
+      <button class="calc-btn" data-calc="4">4</button>
+      <button class="calc-btn" data-calc="5">5</button>
+      <button class="calc-btn" data-calc="6">6</button>
+      <button class="calc-btn op" data-calc="-">−</button>
+      <button class="calc-btn" data-calc="1">1</button>
+      <button class="calc-btn" data-calc="2">2</button>
+      <button class="calc-btn" data-calc="3">3</button>
+      <button class="calc-btn op" data-calc="+">+</button>
+      <button class="calc-btn" data-calc="0" style="grid-column:span 2">0</button>
+      <button class="calc-btn" data-calc=".">.</button>
+      <button class="calc-btn eq" data-calc="=">=</button>
+    </div>
+  </div>
+</div>
+
 <header>
   <div class="brand">
     <div>
-      <div class="logo">NEXUS</div>
-      <div class="tag">NETOPS &amp; CYBER SUITE 5.0</div>
+      <div class="logo" id="nexusLogo" title="Двоен клик за Режим Прикритие">NEXUS</div>
+      <div class="tag">STEALTH &amp; NETOPS 7.0</div>
     </div>
     <div class="pills">
+      <button class="pill stealth" id="btnStealthTop" title="Режим Прикритие (Калкулатор)">🎭</button>
       <button class="pill warn" id="agentPill" data-open="agent">● WEB ONLY</button>
-      <span class="pill" id="modePill">● ONLINE</span>
+      <button class="pill tor" id="torPill" data-open="tor">● TOR OFF</button>
     </div>
   </div>
 </header>
@@ -111,73 +159,188 @@ footer{text-align:center;color:#688071;font-size:10px;margin:24px 0}
   <!-- HOME -->
   <section id="home" class="view active">
     <div class="hero">
-      <div class="eyebrow">GITHUB PAGES PWA + LOCAL PYTHON / TERMUX AGENT</div>
-      <h1>Пълен мрежов &amp; хакерски арсенал.</h1>
-      <p>Работи самостоятелно в GitHub Pages, а при свързване с локалния Python/Termux агент отключва истински Nmap порт скенер, Wi-Fi радар за всички устройства, Traceroute, SSL одит, HTTP Headers и Wake-on-LAN.</p>
+      <div class="eyebrow">STEALTH EDITION 7.0 · ZERO-TRACE + TERMUX AGENT + TOR</div>
+      <h1>Невидимо разследване, защита &amp; пълен контрол.</h1>
+      <p>Пасивен CVE скенер (0 пакета към целта), Tor смяна на IP държава, ARP анти-MITM защита, локален Honeypot капан, EXIF метаданни &amp; почистване, Web OSINT през Tor и Режим Прикритие (двоен клик върху NEXUS).</p>
       <div class="stats">
         <div class="stat"><b id="statAgent">WEB</b><small>АГЕНТ</small></div>
-        <div class="stat"><b id="statNet">ONLINE</b><small>ВРЪЗКА</small></div>
+        <div class="stat"><b id="statTor">TOR OFF</b><small>IP ДЪРЖАВА</small></div>
+        <div class="stat"><b id="statTrap">TRAP OFF</b><small>HONEYPOT</small></div>
         <div class="stat"><b id="statIp">—</b><small>ВЪНШНО IP</small></div>
-        <div class="stat"><b id="statPing">—</b><small>PING</small></div>
       </div>
       <div class="install-box" id="installBox">
-        <button class="action" id="installBtn">Инсталирай NEXUS 5.0 на телефона</button>
+        <button class="action" id="installBtn">Инсталирай NEXUS 7.0 на телефона</button>
       </div>
     </div>
 
-    <div class="section"><h2>АГЕНТ &amp; ДОМАШЕН WI-FI</h2><span>NMAP + LAN</span></div>
+    <div class="section"><h2>НЕВИДИМОСТ, TOR &amp; АНТИ-КРАЖБА</h2><span>STEALTH + DEFENSE</span></div>
     <div class="grid">
-      <button class="tile" data-open="agent"><span class="tag-mini">BRIDGE</span><span class="ico">⚡</span><b>Agent Bridge</b><small>Свързване с Termux / PC агент и токен</small></button>
+      <button class="tile" data-open="stealth"><span class="tag-mini red">NEW</span><span class="ico">👻</span><b>Stealth &amp; Passive CVE</b><small>0-пакетен Shodan CVE скан, Fingerprint &amp; Panic Wipe</small></button>
+      <button class="tile" data-open="defense"><span class="tag-mini red">NEW</span><span class="ico">🛡</span><b>ARP Guard &amp; Honeypot</b><small>Защита от MITM кражба в Wi-Fi + Капан за скенери</small></button>
+      <button class="tile" data-open="tor"><span class="tag-mini tor">TOR</span><span class="ico">🧅</span><b>IP &amp; Country Switcher</b><small>Смяна на IP в друга държава (SOCKS5 + NEWNYM)</small></button>
       <button class="tile" data-open="wifi"><span class="tag-mini">AGENT</span><span class="ico">📡</span><b>Wi-Fi Radar</b><small>Всички устройства в мрежата + Intruder Watch</small></button>
-      <button class="tile" data-open="nmap"><span class="tag-mini">NMAP</span><span class="ico">◎</span><b>Nmap Port Scanner</b><small>Истински порт скенер, -sV банери и профили</small></button>
+      <button class="tile" data-open="nmap"><span class="tag-mini">NMAP</span><span class="ico">◎</span><b>Nmap Port Scanner</b><small>Порт скенер, -sV банери и рискови портове</small></button>
+      <button class="tile" data-open="agent"><span class="tag-mini">BRIDGE</span><span class="ico">⚡</span><b>Agent Bridge</b><small>Връзка с Termux/PC агент и постоянен токен</small></button>
     </div>
 
-    <div class="section"><h2>МРЕЖА, WEB &amp; OSINT</h2><span>LIVE TOOLS</span></div>
+    <div class="section"><h2>OSINT, EXIF &amp; МРЕЖА</h2><span>INTELLIGENCE</span></div>
     <div class="grid">
-      <button class="tile" data-open="net"><span class="ico">◉</span><b>Network Monitor</b><small>IP/ISP/ASN, жив Ping с графика и WebRTC Leak</small></button>
-      <button class="tile" data-open="audit"><span class="ico">⛨</span><b>Web, SSL &amp; Trace</b><small>HTTP Headers (A+..F), SSL, Traceroute, WHOIS</small></button>
+      <button class="tile" data-open="osint"><span class="tag-mini">NEW</span><span class="ico">🛰</span><b>OSINT Harvester &amp; Geo</b><small>Имейли/API през Tor, Subdomains (crt.sh) &amp; GeoIP</small></button>
+      <button class="tile" data-open="exif"><span class="tag-mini">NEW</span><span class="ico">📷</span><b>EXIF &amp; Email Forensics</b><small>GPS от снимки, Изчисти EXIF &amp; анализ на имейли</small></button>
+      <button class="tile" data-open="net"><span class="ico">◉</span><b>Network &amp; SpeedTest</b><small>IP/ISP, Speed Test Mbps, Ping графика, WebRTC</small></button>
+      <button class="tile" data-open="audit"><span class="ico">⛨</span><b>Web, SSL &amp; Trace</b><small>Headers (A+..F), Cookies, robots.txt, SSL, Trace</small></button>
       <button class="tile" data-open="recon"><span class="ico">⌖</span><b>DNS &amp; CIDR Recon</b><small>DoH записи (A/MX/TXT/DMARC) и Subnet калкулатор</small></button>
-      <button class="tile" data-open="term"><span class="ico">&gt;_</span><b>NEXUS Shell 5.0</b><small>CLI конзола с 20+ команди и история ↑/↓</small></button>
-      <button class="tile" data-open="lookup"><span class="ico">⊞</span><b>MAC, Ports &amp; WoL</b><small>Офлайн MAC/Port база + Wake-on-LAN събуждане</small></button>
+      <button class="tile" data-open="term"><span class="ico">&gt;_</span><b>NEXUS Shell 7.0</b><small>Хакерска CLI конзола с 30+ команди и ↑/↓</small></button>
     </div>
 
-    <div class="section"><h2>КРИПТО, СТЕГО &amp; СИГУРНОСТ</h2><span>OFFLINE SAFE</span></div>
+    <div class="section"><h2>КРИПТО, 2FA, СЕЙФ &amp; СТЕГО</h2><span>OFFLINE SAFE</span></div>
     <div class="grid">
+      <button class="tile" data-open="vault"><span class="ico">🔐</span><b>AES-256 Vault &amp; 2FA</b><small>Шифрован сейф за ключове + Офлайн TOTP 2FA</small></button>
       <button class="tile" data-open="crypto"><span class="ico">⚿</span><b>Crypto &amp; JWT Lab</b><small>AES-256-GCM, JWT декодер, Base64/Hex/Morse</small></button>
-      <button class="tile" data-open="stego"><span class="tag-mini">NEW</span><span class="ico">❖</span><b>Stego Lab (PNG)</b><small>Скрий и извлечи тайни съобщения в снимки</small></button>
+      <button class="tile" data-open="stego"><span class="ico">❖</span><b>Stego Lab (PNG)</b><small>Скрий и извлечи тайни съобщения в снимки</small></button>
       <button class="tile" data-open="password"><span class="ico">⌁</span><b>Password &amp; HIBP</b><small>CSPRNG, brute-force оценка и тест за течове</small></button>
-      <button class="tile" data-open="hash"><span class="ico">#</span><b>Hash Studio</b><small>SHA-256 / SHA-512 / SHA-1 за текст и файлове</small></button>
-      <button class="tile" data-open="url"><span class="ico">⊘</span><b>URL Intelligence</b><small>Фишинг евристика, Punycode и параметри</small></button>
-      <button class="tile" data-open="file"><span class="ico">▣</span><b>File Inspector</b><small>Magic Bytes подпис и защита от маскировка</small></button>
-      <button class="tile" data-open="privacy"><span class="ico">◈</span><b>Privacy &amp; Lab</b><small>Браузър отпечатък, чеклист и Red Team уроци</small></button>
-      <button class="tile" data-open="reports"><span class="ico">▤</span><b>Reports</b><small>Локална история и експорт в JSON</small></button>
+      <button class="tile" data-open="hash"><span class="ico">#</span><b>Hash &amp; File Inspector</b><small>SHA-256/512, Magic Bytes и URL фишинг скенер</small></button>
+      <button class="tile" data-open="lookup"><span class="ico">⊞</span><b>MAC, Ports, WoL &amp; Log</b><small>MAC/Port база, Wake-on-LAN и JSON отчети</small></button>
+    </div>
+  </section>
+
+  <!-- STEALTH & PASSIVE SCANNER -->
+  <section id="stealth" class="view">
+    <button class="back" data-home>← Начало</button>
+    <div class="section"><h2>STEALTH &amp; ZERO-TRACE RECON</h2><span>0 PACKETS</span></div>
+
+    <div class="card">
+      <h3>1. Пасивен Port &amp; CVE скенер (Shodan InternetDB) <span class="badge">0 ПАКЕТА</span></h3>
+      <p class="muted">Открива отворени портове, софтуер (CPE) и известни уязвимости (CVE) за публично IP или сайт, <b>без да изпраща нито един пакет към целта</b> (целта не те вижда в логовете си).</p>
+      <input id="passiveTarget" placeholder="напр. 1.1.1.1 или scanme.nmap.org">
+      <button class="action" id="btnPassiveScan">Пасивен скан (Невидим)</button>
+      <div class="result" id="passiveResult">Въведи публично IP (работи и без агент) или домейн (с агент).</div>
+    </div>
+
+    <div class="card">
+      <h3>2. Browser Fingerprint Audit (Как те засичат сайтовете) <span class="badge warn">PRIVACY</span></h3>
+      <button class="secondary" id="btnFingerprint">Изчисли моя отпечатък (Canvas + WebGL)</button>
+      <div class="result" id="fpResult">Проверява уникалния Canvas хеш, видеокартата (WebGL), часовата зона, ядрата и защитите срещу проследяване.</div>
+    </div>
+
+    <div class="card">
+      <h3>3. Режим „Прикритие“ &amp; Panic Wipe <span class="badge bad">EMERGENCY</span></h3>
+      <p class="muted">Маскира приложението като обикновен калкулатор (изход от калкулатора: въведи <b>7331</b> и натисни <b>=</b>). Можеш да го пускаш бързо и с <b>двоен клик върху логото NEXUS</b> горе вляво.</p>
+      <div class="row">
+        <button class="secondary" id="btnStealthNow">🎭 Включи Калкулатор</button>
+        <button class="danger" id="btnPanicWipe">☢ PANIC WIPE (Изтрий следи)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARP MITM GUARD & LOCAL HONEYPOT -->
+  <section id="defense" class="view">
+    <button class="back" data-home>← Начало</button>
+    <div class="section"><h2>ARP GUARD &amp; HONEYPOT TRAP</h2><span>ANTI-THEFT</span></div>
+
+    <div class="card">
+      <h3>1. ARP Spoofing / MITM Детектор (Анти-кражба в Wi-Fi) <span class="badge" id="arpBadge">ГОТОВ</span></h3>
+      <p class="muted">Проверява ARP таблицата на Wi-Fi мрежата за дублирани MAC адреси — класически признак, че някой се опитва да пренасочи и подслушва трафика ти (Man-in-the-Middle).</p>
+      <button class="action" id="btnArpGuard">Провери Wi-Fi за MITM атаки</button>
+      <div class="result" id="arpResult">Изисква активен локален агент (nexus-agent.py).</div>
+    </div>
+
+    <div class="card">
+      <h3>2. Локален Honeypot (Капан за скенери в мрежата) <span class="badge warn" id="hpBadge">СПРЯН</span></h3>
+      <p class="muted">Отваря фалшив порт-примамка на телефона/лаптопа. Ако някой в локалната мрежа те сканира или пробва пароли, агентът записва неговото IP, часа и изпратените данни.</p>
+      <div class="row">
+        <div>
+          <label>Порт-примамка (1024–65535)</label>
+          <input id="hpPort" type="number" value="2222" min="1024" max="65535">
+        </div>
+        <div>
+          <label>Симулирана услуга</label>
+          <select id="hpMode">
+            <option value="ssh">Фалшив SSH сървър</option>
+            <option value="http">Фалшив Router Admin (HTTP)</option>
+            <option value="telnet">Фалшив MikroTik Telnet</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <button class="action" id="btnHpStart">Активирай Капана</button>
+        <button class="danger" id="btnHpStop">Спри Капана</button>
+      </div>
+      <div class="row">
+        <button class="secondary" id="btnHpRefresh">↻ Опресни логовете</button>
+        <button class="secondary" id="btnHpClear">Изчисти логовете</button>
+      </div>
+      <div class="result" id="hpResult">Капанът е спрян. Натисни „Активирай Капана“, за да хващаш сканирания.</div>
+    </div>
+  </section>
+
+  <!-- TOR IP / COUNTRY SWITCHER -->
+  <section id="tor" class="view">
+    <button class="back" data-home>← Начало</button>
+    <div class="section"><h2>IP &amp; COUNTRY SWITCHER</h2><span>TOR EXIT NODE</span></div>
+
+    <div class="card">
+      <h3>Избери държава и смени IP адреса <span class="badge tor" id="torStatusBadge">СПРЯН</span></h3>
+      <p class="muted">Изисква <code>pkg install -y tor</code> в Termux. Отваря локален SOCKS5 тунел (<code>127.0.0.1:9050</code>) с изходен възел в избраната държава.</p>
+      <label>Изходна държава (Exit Node)</label>
+      <select id="torCountry">
+        <option value="auto">🌐 Автоматична (най-бърз Tor възел)</option>
+        <option value="de">🇩🇪 Германия (DE)</option>
+        <option value="nl">🇳🇱 Нидерландия (NL)</option>
+        <option value="ch">🇨🇭 Швейцария (CH)</option>
+        <option value="us">🇺🇸 САЩ (US)</option>
+        <option value="gb">🇬🇧 Великобритания (GB)</option>
+        <option value="fr">🇫🇷 Франция (FR)</option>
+        <option value="bg">🇧🇬 България (BG)</option>
+        <option value="cz">🇨🇿 Чехия (CZ)</option>
+        <option value="se">🇸🇪 Швеция (SE)</option>
+        <option value="at">🇦🇹 Австрия (AT)</option>
+        <option value="pl">🇵🇱 Полша (PL)</option>
+        <option value="fi">🇫🇮 Финландия (FI)</option>
+        <option value="ca">🇨🇦 Канада (CA)</option>
+        <option value="jp">🇯🇵 Япония (JP)</option>
+      </select>
+      <div class="row">
+        <button class="action" id="btnTorStart">Старт Tor (Смени държава)</button>
+        <button class="purple" id="btnTorNewnym">↻ Ново IP (NEWNYM)</button>
+      </div>
+      <div class="row">
+        <button class="secondary" id="btnTorCompare">Сравни Реално vs Tor IP</button>
+        <button class="danger" id="btnTorStop">Спри Tor</button>
+      </div>
+      <div class="result" id="torResult">Натисни „Старт Tor“, за да смениш изходното IP към избраната държава.</div>
+    </div>
+
+    <div class="card">
+      <h3>Анонимна заявка през Tor тунела <span class="badge tor">SOCKS5</span></h3>
+      <input id="torFetchUrl" value="https://check.torproject.org/api/ip" placeholder="https://example.com">
+      <button class="purple" id="btnTorFetch">Отвори URL през Tor (скрито IP)</button>
+      <div class="result" id="torFetchResult">Тествай достъп до сайт през новото Tor IP.</div>
     </div>
   </section>
 
   <!-- AGENT BRIDGE -->
   <section id="agent" class="view">
     <button class="back" data-home>← Начало</button>
-    <div class="section"><h2>LOCAL PYTHON / TERMUX AGENT</h2><span>BRIDGE</span></div>
-
+    <div class="section"><h2>LOCAL PYTHON / TERMUX AGENT</h2><span>BRIDGE 7.0</span></div>
     <div class="card">
       <h3>Настройка на връзката <span class="badge warn" id="agentCardBadge">НЕ Е СВЪРЗАН</span></h3>
       <label>Адрес на агента</label>
-      <input id="agentUrl" value="http://127.0.0.1:8787" placeholder="http://127.0.0.1:8787">
-      <label>API Токен (X-Nexus-Token от конзолата на агента)</label>
-      <input id="agentToken" autocomplete="off" placeholder="NX-XXXXXXXX">
+      <input id="agentUrl" value="http://127.0.0.1:8787">
+      <label>API Токен (X-Nexus-Token)</label>
+      <input id="agentToken" autocomplete="off" placeholder="NX-VENKO2026">
       <div class="row">
         <button class="action" id="btnAgentConnect">Свържи и тествай</button>
         <button class="secondary" id="btnAgentSave">Запази настройки</button>
       </div>
-      <div class="result" id="agentStatusOut">Стартирай nexus-agent.py в Termux (на телефона) или на лаптопа, постави токена и натисни „Свържи и тествай“.</div>
+      <div class="result" id="agentStatusOut">Стартирай nexus-agent.py в Termux, въведи токена и натисни „Свържи и тествай“.</div>
     </div>
-
     <div class="card">
-      <h3>Бърз старт в Termux (Android) <span class="badge">1 МИН</span></h3>
-      <div class="result" id="termuxCmd">pkg update && pkg install -y python nmap
-python nexus-agent.py</div>
-      <button class="secondary" id="copyTermuxCmd">Копирай Termux командите</button>
-      <p class="muted" style="margin-top:10px">Когато агентът работи на <b>127.0.0.1:8787</b> на същото устройство, Chrome разрешава директна връзка от HTTPS GitHub Pages (използва се <code>Access-Control-Allow-Private-Network: true</code>). Ако пуснеш агента на лаптоп за друг телефон в мрежата, стартирай <code>python nexus-agent.py --host 0.0.0.0</code> и отвори <code>http://&lt;IP-на-лаптопа&gt;:8787/</code> директно в браузъра.</p>
+      <h3>Команди за Termux (версия 7.0 + Tor + постоянен токен)</h3>
+      <div class="result" id="termuxCmd">pkg update -y && pkg install -y python nmap tor curl
+curl -fLO https://raw.githubusercontent.com/venkopromo/Nexus-/main/nexus-agent.py
+python nexus-agent.py --token NX-VENKO2026</div>
+      <button class="secondary" id="copyTermuxCmd">Копирай командите</button>
     </div>
   </section>
 
@@ -185,16 +348,14 @@ python nexus-agent.py</div>
   <section id="wifi" class="view">
     <button class="back" data-home>← Начало</button>
     <div class="section"><h2>WI-FI DEVICE RADAR</h2><span>INTRUDER WATCH</span></div>
-
     <div class="card">
       <h3>Сканиране на домашната мрежа <span class="badge" id="wifiCountBadge">0 УСТР.</span></h3>
-      <label>Подмрежа (остави празно за автоматично засичане от агента)</label>
-      <input id="wifiSubnet" placeholder="автоматично (напр. 192.168.1.0/24)">
+      <input id="wifiSubnet" placeholder="автоматично (напр. 192.168.0.0/24)">
       <div class="row">
         <button class="action" id="btnWifiScan">Сканирай Wi-Fi мрежата</button>
         <button class="secondary" id="btnWifiBaseline">Запази като познати</button>
       </div>
-      <div class="result" id="wifiSummary">Изисква активен локален агент (nexus-agent.py). При повторно сканиране всяко ново непознато устройство ще светне като „⚠ НОВО УСТРОЙСТВО“.</div>
+      <div class="result" id="wifiSummary">Показва IP, MAC, производител и име на всяко устройство. Новите устройства светват като предупреждение.</div>
       <div class="dev-list" id="wifiDevices"></div>
     </div>
   </section>
@@ -202,42 +363,92 @@ python nexus-agent.py</div>
   <!-- NMAP PORT SCANNER -->
   <section id="nmap" class="view">
     <button class="back" data-home>← Начало</button>
-    <div class="section"><h2>NMAP PORT SCANNER</h2><span>TCP + SERVICE BANNERS</span></div>
-
+    <div class="section"><h2>NMAP PORT SCANNER</h2><span>TCP + BANNERS</span></div>
     <div class="card">
-      <h3>Сканиране на хост / устройство <span class="badge" id="nmapModeBadge">AUTO</span></h3>
-      <label>Цел (локално IP, рутер или домейн)</label>
-      <input id="nmapTarget" value="192.168.1.1" placeholder="192.168.1.1 или scanme.nmap.org">
-      <label>Профил</label>
-      <select id="nmapProfile">
+      <h3>Активен порт скенер <span class="badge" id="nmapModeBadge">AUTO</span></h3>
+      <input id="nmapTarget" value="192.168.0.1" placeholder="192.168.0.1 или scanme.nmap.org">
+      <select id="nmapProfile" style="margin-top:8px">
         <option value="quick">Бърз скан (17 ключови порта)</option>
         <option value="top50">Разширен (Top 50 порта)</option>
-        <option value="web">Web / API сървъри (80, 443, 3000, 8080...)</option>
-        <option value="iot">IoT / Камери / Принтери (RTSP 554, MQTT, 9100...)</option>
+        <option value="web">Web / API сървъри</option>
+        <option value="iot">IoT / Камери / Принтери</option>
         <option value="custom">Собствен списък / диапазон</option>
       </select>
-      <label>Собствени портове (напр. 22,80,443,8000-8090)</label>
-      <input id="nmapPorts" placeholder="остави празно за избрания профил">
-      <label class="check"><input id="nmapService" type="checkbox" checked> Засичане на версии и банери (-sV / Banner Grab)</label>
-      <button class="action" id="btnNmapScan">Стартирай порт скенер</button>
-      <div class="result" id="nmapResult">При свързан агент ползва реален Nmap (или многонишков Python TCP скенер). Без агент прави базова браузър проверка.</div>
+      <input id="nmapPorts" placeholder="собствени портове (напр. 22,80,443,8000-8090)" style="margin-top:8px">
+      <label class="check"><input id="nmapService" type="checkbox" checked> Засичане на версии и банери (-sV)</label>
+      <button class="action" id="btnNmapScan">Стартирай Nmap скенер</button>
+      <div class="result" id="nmapResult">При свързан агент ползва реален Nmap (или Python TCP скенер).</div>
     </div>
   </section>
 
-  <!-- NETWORK MONITOR -->
-  <section id="net" class="view">
+  <!-- OSINT HARVESTER, SUBDOMAINS & GEOIP -->
+  <section id="osint" class="view">
     <button class="back" data-home>← Начало</button>
-    <div class="section"><h2>NETWORK MONITOR</h2><span>LIVE TELEMETRY</span></div>
+    <div class="section"><h2>OSINT HARVESTER, SUBS &amp; GEOIP</h2><span>RECON</span></div>
 
     <div class="card">
-      <h3>1. Външно IP, ISP &amp; Телеметрия <span class="badge">LIVE</span></h3>
-      <button class="action" id="btnIpScan">Сканирай IP / ISP / Локация</button>
-      <div class="result" id="ipResult">Натисни бутона за проверка на публичния ти адрес, доставчик (ISP) и ASN.</div>
+      <h3>1. Web OSINT Harvester (Публични данни от сайт) <span class="badge tor">TOR READY</span></h3>
+      <input id="osintUrl" placeholder="https://example.com">
+      <label class="check"><input id="osintUseTor" type="checkbox"> Прекарай заявката през Tor (скрито IP)</label>
+      <button class="action" id="btnOsintHarvest">Извлечи имейли, форми, JS и API пътища</button>
+      <div class="result" id="osintResult">Изисква локален агент. Извлича публични имейли, телефони, форми, скриптове и /api/ пътища.</div>
     </div>
 
     <div class="card">
-      <h3>2. Жив Ping / Latency монитор <span class="badge" id="pingBadge">СПРЯН</span></h3>
-      <label>Цел (HTTPS URL)</label>
+      <h3>2. IP / Domain Geo-Tracker</h3>
+      <input id="geoTarget" placeholder="8.8.8.8 или github.com">
+      <button class="secondary" id="btnGeoLookup">Проследи локация &amp; ISP</button>
+      <div class="result" id="geoResult">Показва държава, град, ISP, ASN, Reverse DNS и координати.</div>
+    </div>
+
+    <div class="card">
+      <h3>3. Subdomain Finder (crt.sh)</h3>
+      <input id="subDomain" placeholder="example.com">
+      <button class="secondary" id="btnSubScan">Открий поддомейни</button>
+      <div class="result" id="subResult">Търси публични SSL логове за поддомейни (mail., api., vpn., dev.).</div>
+    </div>
+  </section>
+
+  <!-- EXIF & EMAIL FORENSICS -->
+  <section id="exif" class="view">
+    <button class="back" data-home>← Начало</button>
+    <div class="section"><h2>EXIF SCRUBBER &amp; EMAIL FORENSICS</h2><span>100% ЛОКАЛНО</span></div>
+
+    <div class="card">
+      <h3>1. EXIF Metadata Extractor &amp; Scrubber (Снимки) <span class="badge">GPS CHECK</span></h3>
+      <p class="muted">Чете скритите данни в JPEG снимки (модел телефон, дата, GPS координати) и позволява да ги изчистиш напълно преди да изпратиш снимката на някого.</p>
+      <input type="file" id="exifFile" accept="image/*">
+      <div class="row">
+        <button class="action" id="btnExifRead">Прочети EXIF / GPS</button>
+        <button class="purple" id="btnExifScrub">Изчисти EXIF &amp; Изтегли</button>
+      </div>
+      <div class="result" id="exifResult">Избери снимка от галерията. Всичко се обработва локално на телефона.</div>
+    </div>
+
+    <div class="card">
+      <h3>2. Email Header Forensics (Анализ на съмнителен имейл) <span class="badge">ANTI-PHISH</span></h3>
+      <textarea id="emailHeaders" placeholder="Постави суровите (Raw / Show Original) хедъри на имейла..."></textarea>
+      <button class="action" id="btnEmailAnalyze">Анализирай хедърите</button>
+      <div class="result" id="emailResult">Изважда реалното IP на изпращача, Received маршрута, SPF/DKIM/DMARC статуса и несъответствие между From и Return-Path.</div>
+    </div>
+  </section>
+
+  <!-- NETWORK MONITOR & SPEED TEST -->
+  <section id="net" class="view">
+    <button class="back" data-home>← Начало</button>
+    <div class="section"><h2>NETWORK MONITOR &amp; SPEED TEST</h2><span>LIVE</span></div>
+    <div class="card">
+      <h3>1. Тест за скорост на интернета <span class="badge" id="speedBadge">ГОТОВ</span></h3>
+      <button class="action" id="btnSpeedTest">Стартирай Speed Test (Mbps)</button>
+      <div class="result" id="speedResult">Измерва латентност и скорост на сваляне (5 MB тест).</div>
+    </div>
+    <div class="card">
+      <h3>2. Външно IP, ISP &amp; Телеметрия</h3>
+      <button class="secondary" id="btnIpScan">Сканирай IP / ISP / Локация</button>
+      <div class="result" id="ipResult">Натисни за проверка на публичния адрес и доставчика.</div>
+    </div>
+    <div class="card">
+      <h3>3. Жив Ping / Latency монитор <span class="badge" id="pingBadge">СПРЯН</span></h3>
       <input id="pingTarget" type="url" value="https://1.1.1.1/cdn-cgi/trace">
       <div class="chips">
         <button class="chip" data-ping-preset="https://1.1.1.1/cdn-cgi/trace">Cloudflare</button>
@@ -245,103 +456,92 @@ python nexus-agent.py</div>
         <button class="chip" data-ping-preset="https://api.github.com">GitHub</button>
       </div>
       <div class="row">
-        <button class="action" id="startPing">Старт монитор</button>
+        <button class="action" id="startPing">Старт</button>
         <button class="danger" id="stopPing">Стоп</button>
       </div>
       <canvas id="pingCanvas" class="graph" width="700" height="140"></canvas>
-      <div class="result" id="pingResult">Готов за измерване на латентност (ms), джитер и загубени пакети.</div>
+      <div class="result" id="pingResult">Готов за измерване.</div>
     </div>
-
     <div class="card">
-      <h3>3. WebRTC IP Leak тест <span class="badge">VPN CHECK</span></h3>
+      <h3>4. WebRTC IP Leak тест (VPN проверка)</h3>
       <button class="secondary" id="btnWebRtc">Стартирай WebRTC тест</button>
-      <div class="result" id="webrtcResult">Проверява дали браузърът издава локални или публични IP адреси през WebRTC ICE.</div>
+      <div class="result" id="webrtcResult">Проверява дали браузърът издава реалното IP през WebRTC.</div>
     </div>
   </section>
 
-  <!-- WEB, SSL & TRACEROUTE AUDIT -->
+  <!-- WEB, SSL & TRACEROUTE -->
   <section id="audit" class="view">
     <button class="back" data-home>← Начало</button>
-    <div class="section"><h2>WEB, SSL &amp; TRACEROUTE</h2><span>RECON &amp; AUDIT</span></div>
-
+    <div class="section"><h2>WEB RECON, SSL &amp; TRACE</h2><span>AUDIT</span></div>
     <div class="card">
-      <h3>1. HTTP Security Headers одитор (A+ до F) <span class="badge">AGENT</span></h3>
+      <h3>1. HTTP Security Headers, Cookies &amp; Tech Audit <span class="badge">AGENT</span></h3>
       <input id="hdrUrl" placeholder="https://example.com">
-      <button class="action" id="btnHdrAudit">Оцени сигурността на хедърите</button>
-      <div class="result" id="hdrResult">Проверява HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy и изтичане на Server/X-Powered-By.</div>
+      <button class="action" id="btnHdrAudit">Пълен Web Recon одит</button>
+      <div class="result" id="hdrResult">Оценка A+..F, CDN/стек, несигурни Cookies, robots.txt и security.txt.</div>
     </div>
-
     <div class="card">
       <h3>2. SSL / TLS сертификат инспектор <span class="badge">AGENT</span></h3>
       <input id="sslHost" placeholder="github.com">
       <button class="action" id="btnSslInspect">Провери SSL сертификат</button>
-      <div class="result" id="sslResult">Показва TLS версия, шифър, издател, SAN домейни и оставащи дни до изтичане.</div>
+      <div class="result" id="sslResult">TLS версия, шифър, издател, SAN домейни и валидност.</div>
     </div>
-
     <div class="card">
       <h3>3. Реален Traceroute <span class="badge">AGENT</span></h3>
       <input id="traceHost" placeholder="1.1.1.1 или google.com">
-      <button class="secondary" id="btnTrace">Проследи маршрута (Hops)</button>
-      <div class="result" id="traceResult">Показва всички рутери (hops) по пътя до целта.</div>
+      <button class="secondary" id="btnTrace">Проследи маршрута</button>
+      <div class="result" id="traceResult">Показва рутерите по пътя до целта.</div>
     </div>
-
     <div class="card">
-      <h3>4. WHOIS / RDAP домейн &amp; IP справка <span class="badge">WEB + AGENT</span></h3>
+      <h3>4. WHOIS / RDAP справка</h3>
       <input id="whoisQuery" placeholder="github.com или 1.1.1.1">
       <button class="secondary" id="btnWhois">Извлечи WHOIS / RDAP</button>
-      <div class="result" id="whoisResult">Работи и директно в браузъра (RDAP), и чрез агента (whois CLI).</div>
+      <div class="result" id="whoisResult">Работи директно (RDAP) или през агента (whois).</div>
     </div>
   </section>
 
-  <!-- DNS & CIDR RECON -->
+  <!-- DNS & CIDR -->
   <section id="recon" class="view">
     <button class="back" data-home>← Начало</button>
     <div class="section"><h2>DNS &amp; CIDR RECON</h2><span>OSINT / NET</span></div>
-
     <div class="card">
-      <h3>DNS-over-HTTPS (DoH) скенер <span class="badge">GOOGLE DoH</span></h3>
-      <label>Домейн</label>
+      <h3>DNS-over-HTTPS (DoH) скенер</h3>
       <input id="dnsDomain" placeholder="example.com">
-      <label>Тип запис</label>
-      <select id="dnsType">
+      <select id="dnsType" style="margin-top:8px">
         <option value="ALL">Пълен скан (A, AAAA, MX, NS, TXT, DMARC)</option>
         <option value="A">A (IPv4)</option>
         <option value="AAAA">AAAA (IPv6)</option>
-        <option value="MX">MX (Поща)</option>
-        <option value="TXT">TXT (SPF / Верификация)</option>
+        <option value="MX">MX</option>
+        <option value="TXT">TXT</option>
         <option value="NS">NS</option>
         <option value="CNAME">CNAME</option>
-        <option value="SOA">SOA</option>
       </select>
       <button class="action" id="btnDns">Извлечи DNS записи</button>
-      <div class="result" id="dnsResult">Въведи домейн без https:// (напр. github.com).</div>
+      <div class="result" id="dnsResult">Въведи домейн (напр. github.com).</div>
     </div>
-
     <div class="card">
-      <h3>IPv4 CIDR / Subnet калкулатор <span class="badge">ЛОКАЛНО</span></h3>
-      <input id="cidrInput" value="192.168.1.10/24" placeholder="192.168.1.0/24">
+      <h3>IPv4 CIDR / Subnet калкулатор</h3>
+      <input id="cidrInput" value="192.168.0.102/24">
       <button class="action" id="btnCidr">Изчисли подмрежа</button>
-      <div class="result" id="cidrResult">Изчислява мрежов адрес, broadcast, маска, wildcard и диапазон хостове.</div>
+      <div class="result" id="cidrResult">Изчислява мрежа, broadcast, маска и хостове.</div>
     </div>
   </section>
 
-  <!-- TERMINAL -->
+  <!-- TERMINAL 7.0 -->
   <section id="term" class="view">
     <button class="back" data-home>← Начало</button>
-    <div class="section"><h2>NEXUS SHELL 5.0</h2><span>INTERACTIVE CLI</span></div>
+    <div class="section"><h2>NEXUS SHELL 7.0</h2><span>INTERACTIVE CLI</span></div>
     <div class="card">
-      <div class="term-out" id="termOut">NEXUS NETOPS SHELL v5.0 [GitHub + Agent Ready]
-Напиши "help" за списък с всички 20+ команди. Използвай ↑/↓ за история.</div>
+      <div class="term-out" id="termOut">NEXUS STEALTH SHELL v7.0 [Agent + Tor + Passive CVE]
+Напиши "help" за всички 30+ команди. Използвай ↑/↓ за история.</div>
       <div class="chips">
         <button class="chip" data-cmd="help">help</button>
-        <button class="chip" data-cmd="agent">agent</button>
+        <button class="chip" data-cmd="passive 1.1.1.1">passive 1.1.1.1</button>
+        <button class="chip" data-cmd="arp">arp guard</button>
+        <button class="chip" data-cmd="honeypot status">honeypot</button>
+        <button class="chip" data-cmd="tor start de">tor start de</button>
         <button class="chip" data-cmd="lan">lan</button>
-        <button class="chip" data-cmd="nmap 192.168.1.1">nmap router</button>
-        <button class="chip" data-cmd="ip">ip</button>
-        <button class="chip" data-cmd="dns github.com">dns github.com</button>
-        <button class="chip" data-cmd="ssl github.com">ssl github.com</button>
-        <button class="chip" data-cmd="headers https://github.com">headers</button>
-        <button class="chip" data-cmd="port 445">port 445</button>
+        <button class="chip" data-cmd="nmap 192.168.0.1">nmap router</button>
+        <button class="chip" data-cmd="stealth">stealth</button>
         <button class="chip" data-cmd="clear">clear</button>
       </div>
       <div class="term-bar">
@@ -352,30 +552,29 @@ python nexus-agent.py</div>
     </div>
   </section>
 
-  <!-- MAC, PORT DB & WOL -->
-  <section id="lookup" class="view">
+  <!-- AES-256 VAULT & OFFLINE TOTP 2FA -->
+  <section id="vault" class="view">
     <button class="back" data-home>← Начало</button>
-    <div class="section"><h2>MAC, PORTS &amp; WAKE-ON-LAN</h2><span>TOOLKIT</span></div>
+    <div class="section"><h2>AES-256 VAULT &amp; 2FA TOTP</h2><span>OFFLINE SAFE</span></div>
 
     <div class="card">
-      <h3>1. MAC Vendor (OUI) разпознаване <span class="badge">ОФЛАЙН</span></h3>
-      <input id="macInput" placeholder="DC:A6:32:11:22:33 или 50-C7-BF-00-11-22">
-      <button class="action" id="btnMacLookup">Провери производител</button>
-      <div class="result" id="macResult">Разпознава производителя и проверява дали MAC адресът е рандомизиран (телефон Privacy MAC).</div>
+      <h3>1. Офлайн 2FA Authenticator (TOTP) <span class="badge" id="totpTimer">30s</span></h3>
+      <input id="totpSecret" autocomplete="off" placeholder="Base32 ключ (напр. JBSWY3DPEHPK3PXP)">
+      <button class="action" id="btnTotpGen">Генерирай 6-цифрен код</button>
+      <div class="totp-big" id="totpCode">——— ———</div>
     </div>
 
     <div class="card">
-      <h3>2. Справочник за TCP/UDP портове и рискове <span class="badge">ОФЛАЙН</span></h3>
-      <input id="portQuery" placeholder="номер или име (напр. 22, 445, 554, rdp)">
-      <button class="action" id="btnPortLookup">Търси порт</button>
-      <div class="result" id="portResult">Показва услугата, предназначението и нивото на риск при отворен порт.</div>
-    </div>
-
-    <div class="card">
-      <h3>3. Wake-on-LAN (Magic Packet) <span class="badge">AGENT</span></h3>
-      <input id="wolMac" placeholder="AA:BB:CC:DD:EE:FF">
-      <button class="secondary" id="btnWolSend">Изпрати Magic Packet</button>
-      <div class="result" id="wolResult">Събужда компютър/сървър в локалната мрежа чрез UDP broadcast през агента.</div>
+      <h3>2. AES-256-GCM Secret Vault <span class="badge" id="vaultCountBadge">0 ЗАПИСА</span></h3>
+      <input id="vaultMaster" type="password" autocomplete="off" placeholder="Мастър парола (не се записва)">
+      <input id="vaultTitle" placeholder="Заглавие (напр. Рутер / API ключ)" style="margin-top:8px">
+      <textarea id="vaultSecret" placeholder="Тайно съдържание..." style="margin-top:8px"></textarea>
+      <div class="row">
+        <button class="action" id="btnVaultAdd">Криптирай и запази</button>
+        <button class="secondary" id="btnVaultUnlock">Отключи всички</button>
+      </div>
+      <div class="result" id="vaultStatus">Записите са криптирани с AES-256-GCM + PBKDF2.</div>
+      <div class="dev-list" id="vaultList"></div>
     </div>
   </section>
 
@@ -383,28 +582,25 @@ python nexus-agent.py</div>
   <section id="crypto" class="view">
     <button class="back" data-home>← Начало</button>
     <div class="section"><h2>CRYPTO &amp; JWT LAB</h2><span>WEB CRYPTO</span></div>
-
     <div class="card">
-      <h3>AES-256-GCM криптиране (с парола) <span class="badge">PBKDF2</span></h3>
-      <textarea id="aesText" placeholder="Въведи таен текст или NX4:... пакет"></textarea>
-      <input id="aesPass" type="password" autocomplete="off" placeholder="Секретен ключ (парола)" style="margin-top:8px">
+      <h3>AES-256-GCM криптиране</h3>
+      <textarea id="aesText" placeholder="Текст или NX4:... пакет"></textarea>
+      <input id="aesPass" type="password" autocomplete="off" placeholder="Секретен ключ" style="margin-top:8px">
       <div class="row">
         <button class="action" id="btnAesEnc">Криптирай</button>
         <button class="secondary" id="btnAesDec">Декриптирай</button>
       </div>
-      <div class="result" id="aesResult">Използва AES-256-GCM със случаен 128-битов salt и 96-битов IV.</div>
+      <div class="result" id="aesResult">AES-256-GCM (PBKDF2 120k итерации).</div>
       <button class="secondary" id="copyAes">Копирай резултата</button>
     </div>
-
     <div class="card">
-      <h3>JWT Token инспектор <span class="badge">DECODER</span></h3>
-      <textarea id="jwtInput" placeholder="Постави JWT токен (xxxxx.yyyyy.zzzzz)"></textarea>
+      <h3>JWT Token инспектор</h3>
+      <textarea id="jwtInput" placeholder="Постави JWT токен"></textarea>
       <button class="action" id="btnJwt">Декодирай JWT</button>
-      <div class="result" id="jwtResult">Проверява Header, Payload, alg:none риск и валидност (exp).</div>
+      <div class="result" id="jwtResult">Проверява Header, Payload, alg:none и exp.</div>
     </div>
-
     <div class="card">
-      <h3>Мулти-кодер (Base64 / Hex / URL / ROT13 / Binary / Morse)</h3>
+      <h3>Мулти-кодер</h3>
       <textarea id="codecInput" placeholder="Въведи текст"></textarea>
       <select id="codecMode" style="margin-top:8px">
         <option value="b64e">Base64 Encode</option>
@@ -418,39 +614,34 @@ python nexus-agent.py</div>
         <option value="morse">Latin → Morse</option>
       </select>
       <button class="action" id="btnCodec">Изпълни</button>
-      <div class="result" id="codecResult">Готов за трансформация.</div>
-      <button class="secondary" id="copyCodec">Копирай резултата</button>
+      <div class="result" id="codecResult">Готов.</div>
+      <button class="secondary" id="copyCodec">Копирай</button>
     </div>
   </section>
 
-  <!-- STEGANOGRAPHY LAB -->
+  <!-- STEGANOGRAPHY -->
   <section id="stego" class="view">
     <button class="back" data-home>← Начало</button>
     <div class="section"><h2>STEGO LAB (PNG LSB)</h2><span>СКРИТИ ДАННИ</span></div>
-
     <div class="card">
-      <h3>1. Скрий тайно съобщение в снимка <span class="badge">ЛОКАЛНО</span></h3>
-      <label>Избери носещо изображение (PNG/JPG)</label>
+      <h3>1. Скрий тайно съобщение в снимка</h3>
       <input type="file" id="stegoEncFile" accept="image/*">
-      <label>Тайно съобщение (може и предварително AES-криптирано!)</label>
-      <textarea id="stegoSecret" placeholder="Напиши тайния текст..."></textarea>
-      <button class="action" id="btnStegoEncode">Скрий текста и изтегли PNG</button>
-      <div class="result" id="stegoEncResult">Текстът се вгражда в най-младшите битове (LSB) на пикселите без видима промяна на снимката. Изтегляй и изпращай като PNG (без JPEG компресия!).</div>
+      <textarea id="stegoSecret" placeholder="Тайно съобщение..." style="margin-top:8px"></textarea>
+      <button class="action" id="btnStegoEncode">Скрий и изтегли PNG</button>
+      <div class="result" id="stegoEncResult">Вгражда текста в пикселите (LSB) без видима промяна.</div>
     </div>
-
     <div class="card">
-      <h3>2. Извлечи скрито съобщение от PNG <span class="badge">DECODE</span></h3>
-      <label>Избери стего PNG файл</label>
+      <h3>2. Извлечи скрито съобщение от PNG</h3>
       <input type="file" id="stegoDecFile" accept="image/png">
-      <button class="secondary" id="btnStegoDecode">Извлечи скрития текст</button>
-      <div class="result" id="stegoDecResult">Избери PNG файл, създаден с NEXUS Stego Lab.</div>
+      <button class="secondary" id="btnStegoDecode">Извлечи текста</button>
+      <div class="result" id="stegoDecResult">Избери PNG файл, създаден от NEXUS.</div>
     </div>
   </section>
 
-  <!-- PASSWORD & BREACH LAB -->
+  <!-- PASSWORD & HIBP -->
   <section id="password" class="view">
     <button class="back" data-home>← Начало</button>
-    <div class="section"><h2>PASSWORD &amp; HIBP LAB</h2><span>CSPRNG + K-ANONYMITY</span></div>
+    <div class="section"><h2>PASSWORD &amp; HIBP LAB</h2><span>CSPRNG</span></div>
     <div class="card">
       <h3>Генератор на силни пароли</h3>
       <label>Дължина: <b id="plen">20</b></label>
@@ -462,22 +653,22 @@ python nexus-agent.py</div>
       <button class="secondary" id="copyPass">Копирай паролата</button>
     </div>
     <div class="card">
-      <h3>Оценка на сила &amp; проверка за изтичане (HIBP)</h3>
-      <input id="passInput" type="password" autocomplete="off" placeholder="Въведи парола за тест">
+      <h3>Оценка &amp; проверка за пробив (HIBP)</h3>
+      <input id="passInput" type="password" autocomplete="off" placeholder="Въведи парола">
       <div class="row">
         <button class="action" id="checkPass">Оцени силата</button>
-        <button class="secondary" id="checkHibp">Провери за пробив (HIBP)</button>
+        <button class="secondary" id="checkHibp">Провери в HIBP</button>
       </div>
-      <div class="result" id="passResult">При HIBP проверка паролата НИКОГА не напуска телефона — изпращат се само първите 5 знака от нейния SHA-1 хеш (k-Anonymity).</div>
+      <div class="result" id="passResult">Изпращат се само първите 5 знака от SHA-1 хеша (k-Anonymity).</div>
     </div>
   </section>
 
-  <!-- HASH STUDIO -->
+  <!-- HASH, FILE & URL -->
   <section id="hash" class="view">
     <button class="back" data-home>← Начало</button>
-    <div class="section"><h2>HASH STUDIO</h2><span>SHA-256 / 512 / 1</span></div>
+    <div class="section"><h2>HASH, FILE &amp; URL LAB</h2><span>LOCAL ANALYSIS</span></div>
     <div class="card">
-      <h3>Хеш на текст</h3>
+      <h3>1. Hash Studio (SHA-256 / 512 / 1)</h3>
       <textarea id="hashText" placeholder="Въведи текст"></textarea>
       <select id="hashAlgo" style="margin-top:8px">
         <option value="SHA-256">SHA-256</option>
@@ -489,63 +680,40 @@ python nexus-agent.py</div>
       <button class="secondary" id="copyHashBtn">Копирай хеша</button>
     </div>
     <div class="card">
-      <h3>Хеш на файл</h3>
-      <input type="file" id="hashFile">
-      <button class="action" id="hashFileBtn">Изчисли SHA-256 на файла</button>
-      <div class="result" id="hashFileResult">Избери файл от устройството.</div>
-    </div>
-  </section>
-
-  <!-- URL INTELLIGENCE -->
-  <section id="url" class="view">
-    <button class="back" data-home>← Начало</button>
-    <div class="section"><h2>URL INTELLIGENCE</h2><span>ЛОКАЛЕН АНАЛИЗ</span></div>
-    <div class="card">
-      <h3>Разширен URL анализатор</h3>
-      <input id="urlInput" type="url" placeholder="https://example.com">
-      <button class="action" id="analyzeUrl">Анализирай адреса</button>
-      <button class="secondary" id="copyHost">Копирай домейна</button>
-      <div class="result" id="urlResult">Постави адрес. Анализът не посещава сайта.</div>
-    </div>
-  </section>
-
-  <!-- FILE INSPECTOR -->
-  <section id="file" class="view">
-    <button class="back" data-home>← Начало</button>
-    <div class="section"><h2>FILE INSPECTOR</h2><span>MAGIC BYTES</span></div>
-    <div class="card">
+      <h3>2. File Inspector (Magic Bytes + SHA-256)</h3>
       <input type="file" id="fileInput">
       <button class="action" id="inspectFile">Анализирай файл</button>
-      <div class="result" id="fileResult">Проверява размер, MIME, реален файлов подпис (magic bytes), риск от маскирано разширение и SHA-256.</div>
+      <div class="result" id="fileResult">Проверява реален подпис (magic bytes), подменено разширение и SHA-256.</div>
+    </div>
+    <div class="card">
+      <h3>3. URL Phishing Intelligence</h3>
+      <input id="urlInput" type="url" placeholder="https://example.com">
+      <button class="action" id="analyzeUrl">Анализирай адреса</button>
+      <div class="result" id="urlResult">Локален анализ без посещаване на сайта.</div>
     </div>
   </section>
 
-  <!-- PRIVACY & LAB -->
-  <section id="privacy" class="view">
+  <!-- MAC, PORTS, WOL & REPORTS -->
+  <section id="lookup" class="view">
     <button class="back" data-home>← Начало</button>
-    <div class="section"><h2>PRIVACY &amp; RED TEAM LAB</h2><span>AUDIT</span></div>
+    <div class="section"><h2>MAC, PORTS, WOL &amp; REPORTS</h2><span>TOOLKIT</span></div>
     <div class="card">
-      <h3>Отпечатък на браузъра</h3>
-      <div class="result" id="privacyResult"></div>
+      <h3>1. MAC Vendor (OUI) &amp; Портове</h3>
+      <input id="macInput" placeholder="MAC адрес (напр. DC:A6:32:11:22:33)">
+      <button class="action" id="btnMacLookup">Провери MAC производител</button>
+      <div class="result" id="macResult">Разпознава производител и рандомизирани Privacy MAC адреси.</div>
+      <input id="portQuery" placeholder="Порт (напр. 22, 445, 554, rdp)" style="margin-top:10px">
+      <button class="secondary" id="btnPortLookup">Търси порт и риск</button>
+      <div class="result" id="portResult">Офлайн справочник за TCP/UDP портове.</div>
     </div>
     <div class="card">
-      <h3>Личен чеклист за сигурност</h3>
-      <label class="check"><input type="checkbox" class="audit"> Заключването на екрана и биометрията са активни</label>
-      <label class="check"><input type="checkbox" class="audit"> ОС и браузърът са актуализирани</label>
-      <label class="check"><input type="checkbox" class="audit"> 2FA е активна за важни акаунти</label>
-      <label class="check"><input type="checkbox" class="audit"> DNS-over-HTTPS / Private DNS е включен</label>
-      <label class="check"><input type="checkbox" class="audit"> Паролата на домашния Wi-Fi рутер е сменена (WPA2/WPA3)</label>
-      <button class="action" id="saveAudit">Запази чеклиста</button>
-      <div class="result" id="auditResult">Отбележи проверките и натисни „Запази“.</div>
+      <h3>2. Wake-on-LAN (Magic Packet) <span class="badge">AGENT</span></h3>
+      <input id="wolMac" placeholder="AA:BB:CC:DD:EE:FF">
+      <button class="secondary" id="btnWolSend">Изпрати Magic Packet</button>
+      <div class="result" id="wolResult">Събужда компютър в домашната мрежа.</div>
     </div>
-  </section>
-
-  <!-- REPORTS -->
-  <section id="reports" class="view">
-    <button class="back" data-home>← Начало</button>
-    <div class="section"><h2>REPORTS</h2><span>ЛОКАЛНА ИСТОРИЯ</span></div>
     <div class="card">
-      <h3>Последни действия</h3>
+      <h3>3. История на действията (JSON Отчет)</h3>
       <div class="result" id="history">Няма записи.</div>
       <div class="row">
         <button class="action" id="exportHistory">Експорт JSON</button>
@@ -554,15 +722,15 @@ python nexus-agent.py</div>
     </div>
   </section>
 
-  <footer>NEXUS NETOPS 5.0 · Използвай само за собствени мрежи, устройства и разрешени тестове.</footer>
+  <footer>NEXUS STEALTH 7.0 · Използвай само за собствени мрежи, устройства и разрешени тестове.</footer>
 </main>
 
 <nav class="nav">
   <button class="active" data-nav="home"><span>⌂</span>Начало</button>
-  <button data-nav="wifi"><span>📡</span>Wi-Fi</button>
-  <button data-nav="nmap"><span>◎</span>Nmap</button>
+  <button data-nav="stealth"><span>👻</span>Stealth</button>
+  <button data-nav="defense"><span>🛡</span>Щит</button>
+  <button data-nav="tor"><span>🧅</span>Tor</button>
   <button data-nav="term"><span>&gt;_</span>Shell</button>
-  <button data-nav="agent"><span>⚡</span>Агент</button>
 </nav>
 
 <script>
@@ -578,13 +746,13 @@ python nexus-agent.py</div>
     remove(key) { try { localStorage.removeItem(key); } catch (e) {} }
   };
 
-  let hist = store.get('nexus5_history', store.get('nexus4_history', []));
+  let hist = store.get('nexus7_history', store.get('nexus6_history', []));
   if (!Array.isArray(hist)) hist = [];
 
   function log(type, result) {
     hist.unshift({ date: new Date().toLocaleString('bg-BG'), type, result });
     hist = hist.slice(0, 120);
-    store.set('nexus5_history', hist);
+    store.set('nexus7_history', hist);
     renderHist();
   }
 
@@ -603,7 +771,7 @@ python nexus-agent.py</div>
       x.classList.toggle('active', x.dataset.nav === id);
     });
     window.scrollTo({ top: 0, behavior: 'instant' });
-    if (id === 'privacy') privacy();
+    if (id === 'vault') renderVaultLocked();
   }
 
   document.querySelectorAll('[data-open],[data-nav]').forEach((el) => {
@@ -613,135 +781,175 @@ python nexus-agent.py</div>
     el.addEventListener('click', () => show('home'));
   });
 
-  function updateConnBadge() {
-    const online = navigator.onLine;
-    const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const eff = c && c.effectiveType ? c.effectiveType.toUpperCase() : '';
-    $('modePill').textContent = online ? `● ONLINE${eff ? ' · ' + eff : ''}` : '● OFFLINE';
-    $('modePill').classList.toggle('off', !online);
-    $('statNet').textContent = online ? (eff || 'ONLINE') : 'OFFLINE';
-    if (c && typeof c.rtt === 'number' && c.rtt > 0) $('statPing').textContent = c.rtt + ' ms';
+  // ========== STEALTH CALCULATOR DISGUISE & PANIC WIPE ==========
+  let calcExpr = '';
+  function enterStealth() {
+    calcExpr = '';
+    $('calcDisp').textContent = '0';
+    $('stealthOverlay').classList.add('show');
+    document.title = 'Calculator';
   }
-  window.addEventListener('online', updateConnBadge);
-  window.addEventListener('offline', updateConnBadge);
-  if (navigator.connection) navigator.connection.addEventListener('change', updateConnBadge);
-  updateConnBadge();
+  function exitStealth() {
+    $('stealthOverlay').classList.remove('show');
+    document.title = 'NEXUS NETOPS 7.0';
+  }
 
+  $('btnStealthTop').addEventListener('click', enterStealth);
+  $('btnStealthNow').addEventListener('click', enterStealth);
+  $('nexusLogo').addEventListener('dblclick', enterStealth);
+  $('calcDisp').addEventListener('dblclick', exitStealth);
+
+  document.querySelectorAll('[data-calc]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.calc;
+      if (k === 'C') { calcExpr = ''; $('calcDisp').textContent = '0'; return; }
+      if (k === 'DEL') { calcExpr = calcExpr.slice(0, -1); $('calcDisp').textContent = calcExpr || '0'; return; }
+      if (k === '=') {
+        if (calcExpr === '7331') { exitStealth(); return; }
+        try {
+          if (/^[0-9+\-*/.%() ]+$/.test(calcExpr)) {
+            const res = Function('"use strict";return (' + calcExpr + ')')();
+            calcExpr = String(Number.isFinite(res) ? Math.round(res * 1e8) / 1e8 : 0);
+            $('calcDisp').textContent = calcExpr;
+          }
+        } catch (e) { calcExpr = ''; $('calcDisp').textContent = 'Error'; }
+        return;
+      }
+      calcExpr += k;
+      $('calcDisp').textContent = calcExpr;
+    });
+  });
+
+  $('btnPanicWipe').addEventListener('click', () => {
+    if (!confirm('PANIC WIPE: Изтрива историята, запазения токен и заключва сейфа, след което пуска Калкулатора. Продължи?')) return;
+    hist = [];
+    ['nexus7_history', 'nexus6_history', 'nexus5_history', 'nexus7_agent', 'nexus6_agent', 'nexus7_known_devices'].forEach((k) => store.remove(k));
+    $('agentToken').value = '';
+    $('vaultMaster').value = '';
+    $('vaultList').innerHTML = '';
+    renderHist();
+    enterStealth();
+  });
+
+  // ========== HELPERS ==========
   async function copyText(text, btn, defaultLabel, okLabel) {
     if (!text) return;
     let ok = false;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      }
-    } catch (e) {}
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) {}
     if (!ok) {
       try {
         const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        ok = document.execCommand('copy');
-        document.body.removeChild(ta);
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); document.body.removeChild(ta);
       } catch (e) {}
     }
-    btn.textContent = ok ? okLabel : 'Копирането е отказано';
-    clearTimeout(btn._t);
-    btn._t = setTimeout(() => { btn.textContent = defaultLabel; }, 2000);
+    if (btn) {
+      btn.textContent = ok ? okLabel : 'Копирането е отказано';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.textContent = defaultLabel; }, 2000);
+    }
   }
 
   async function digestHex(buf, algo = 'SHA-256') {
-    if (window.crypto && window.crypto.subtle) {
-      const d = await crypto.subtle.digest(algo, buf);
-      return [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, '0')).join('');
-    }
-    throw new Error('Web Crypto изисква HTTPS или localhost.');
+    const d = await crypto.subtle.digest(algo, buf);
+    return [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, '0')).join('');
   }
+  function bytesToB64(bytes) { let bin = ''; bytes.forEach((b) => { bin += String.fromCharCode(b); }); return btoa(bin); }
+  function b64ToBytes(b64) { const bin = atob(b64.trim()); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  function rand(n) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
 
-  function bytesToB64(bytes) {
-    let bin = '';
-    bytes.forEach((b) => { bin += String.fromCharCode(b); });
-    return btoa(bin);
+  async function deriveAesKey(password, salt) {
+    const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
   }
-
-  function b64ToBytes(b64) {
-    const bin = atob(b64.trim());
-    const out = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
+  async function aesEncryptPack(plainText, password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveAesKey(password, salt);
+    const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(plainText)));
+    const pack = new Uint8Array(28 + cipher.length);
+    pack.set(salt, 0); pack.set(iv, 16); pack.set(cipher, 28);
+    return 'NX4:' + bytesToB64(pack);
   }
-
-  function rand(n) {
-    const a = new Uint32Array(1);
-    crypto.getRandomValues(a);
-    return a[0] % n;
+  async function aesDecryptPack(packedStr, password) {
+    const pack = b64ToBytes(packedStr.trim().replace(/^NX4:/, ''));
+    const key = await deriveAesKey(password, pack.slice(0, 16));
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: pack.slice(16, 28) }, key, pack.slice(28));
+    return new TextDecoder().decode(plain);
   }
 
   // ========== AGENT BRIDGE ==========
-  const agentCfg = store.get('nexus5_agent', {
+  const agentCfg = store.get('nexus7_agent', store.get('nexus6_agent', {
     url: (location.protocol === 'http:' && location.port === '8787') ? location.origin : 'http://127.0.0.1:8787',
     token: ''
-  });
+  }));
   $('agentUrl').value = agentCfg.url || 'http://127.0.0.1:8787';
   $('agentToken').value = agentCfg.token || '';
-
   let agentOnline = false;
-  let agentMeta = null;
+
+  function setTorUi(torInfo) {
+    const pill = $('torPill'), badge = $('torStatusBadge');
+    if (torInfo && torInfo.running) {
+      const cc = (torInfo.tor_ip && torInfo.tor_ip.country_code) || torInfo.country_requested || 'ON';
+      pill.textContent = `● TOR ${cc}`;
+      badge.textContent = `АКТИВЕН (${cc})`;
+      $('statTor').textContent = `TOR ${cc}`;
+    } else {
+      pill.textContent = '● TOR OFF';
+      badge.textContent = 'СПРЯН';
+      $('statTor').textContent = 'TOR OFF';
+    }
+  }
+
+  function setHpUi(hp) {
+    if (hp && hp.running) {
+      $('hpBadge').textContent = `АКТИВЕН :${hp.port} (${hp.hits || 0})`;
+      $('hpBadge').classList.remove('warn');
+      $('statTrap').textContent = `:${hp.port} (${hp.hits || 0})`;
+    } else {
+      $('hpBadge').textContent = 'СПРЯН';
+      $('hpBadge').classList.add('warn');
+      $('statTrap').textContent = 'TRAP OFF';
+    }
+  }
 
   function setAgentUi(connected, info) {
     agentOnline = connected;
-    agentMeta = info || null;
-    const pill = $('agentPill');
-    const cardB = $('agentCardBadge');
+    const pill = $('agentPill'), cardB = $('agentCardBadge');
     if (connected) {
-      pill.textContent = '● AGENT OK';
-      pill.classList.remove('warn', 'off');
-      cardB.textContent = 'СВЪРЗАН';
-      cardB.classList.remove('warn', 'bad');
+      pill.textContent = '● AGENT OK'; pill.classList.remove('warn', 'off');
+      cardB.textContent = 'СВЪРЗАН'; cardB.classList.remove('warn', 'bad');
       $('statAgent').textContent = info && info.nmap_installed ? 'NMAP OK' : 'PY AGENT';
       $('nmapModeBadge').textContent = info && info.nmap_installed ? 'NMAP ENGINE' : 'PYTHON TCP';
+      if (info && info.tor) setTorUi(info.tor);
+      if (info && info.honeypot) setHpUi(info.honeypot);
     } else {
-      pill.textContent = '● WEB ONLY';
-      pill.classList.add('warn');
-      cardB.textContent = 'НЕ Е СВЪРЗАН';
-      cardB.classList.add('warn');
+      pill.textContent = '● WEB ONLY'; pill.classList.add('warn');
+      cardB.textContent = 'НЕ Е СВЪРЗАН'; cardB.classList.add('warn');
       $('statAgent').textContent = 'WEB ONLY';
       $('nmapModeBadge').textContent = 'WEB FALLBACK';
+      setTorUi(null); setHpUi(null);
     }
   }
 
   function saveAgentCfg() {
     agentCfg.url = ($('agentUrl').value.trim() || 'http://127.0.0.1:8787').replace(/\/+$/, '');
     agentCfg.token = $('agentToken').value.trim();
-    store.set('nexus5_agent', agentCfg);
+    store.set('nexus7_agent', agentCfg);
   }
 
   async function agentCall(path, method = 'GET', bodyObj = null, timeoutMs = 60000) {
     saveAgentCfg();
-    const ctrl = new AbortController();
-    const to = setTimeout(() => ctrl.abort(), timeoutMs);
+    const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), timeoutMs);
     const headers = {};
     if (agentCfg.token) headers['X-Nexus-Token'] = agentCfg.token;
     if (bodyObj !== null) headers['Content-Type'] = 'application/json';
     try {
-      const res = await fetch(agentCfg.url + path, {
-        method,
-        headers,
-        body: bodyObj !== null ? JSON.stringify(bodyObj) : undefined,
-        signal: ctrl.signal
-      });
+      const res = await fetch(agentCfg.url + path, { method, headers, body: bodyObj !== null ? JSON.stringify(bodyObj) : undefined, signal: ctrl.signal });
       clearTimeout(to);
       const data = await res.json().catch(() => ({ error: 'Невалиден JSON отговор.' }));
       if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
       return data;
-    } catch (e) {
-      clearTimeout(to);
-      if (e.name === 'AbortError') throw new Error('Времето за отговор на агента изтече.');
-      throw e;
-    }
+    } catch (e) { clearTimeout(to); throw (e.name === 'AbortError' ? new Error('Timeout от агента.') : e); }
   }
 
   async function checkAgent(silent = false) {
@@ -749,691 +957,833 @@ python nexus-agent.py</div>
     try {
       const d = await agentCall('/api/status', 'GET', null, 4500);
       setAgentUi(true, d);
-      if (!$('wifiSubnet').value && d.subnet) $('wifiSubnet').placeholder = `автоматично (${d.subnet})`;
+      if (d.subnet) $('wifiSubnet').placeholder = `автоматично (${d.subnet})`;
+      const torTxt = d.tor ? (d.tor.installed ? (d.tor.running ? `АКТИВЕН (${d.tor.country_requested})` : 'Инсталиран') : 'Няма tor') : '—';
       const txt = [
         `✓ Агентът е онлайн! (v${d.version})`,
-        `ОС: ${d.os} | Хост: ${d.hostname}`,
-        `Локално IP: ${d.local_ip} | Подмрежа: ${d.subnet}`,
-        `Nmap: ${d.nmap_installed ? 'ИНСТАЛИРАН (' + d.nmap_version + ')' : d.nmap_version}`,
-        `Python: ${d.python} | Uptime: ${d.uptime_sec}s`
+        `ОС: ${d.os} | Локално IP: ${d.local_ip} (${d.subnet})`,
+        `Nmap: ${d.nmap_installed ? d.nmap_version : 'Python TCP'}`,
+        `Tor: ${torTxt} | Honeypot: ${d.honeypot && d.honeypot.running ? 'АКТИВЕН :' + d.honeypot.port : 'Спрян'}`
       ].join('\n');
       $('agentStatusOut').textContent = txt;
-      if (!silent) log('Agent Bridge', `Свързан: ${d.hostname} (${d.local_ip})`);
+      if (!silent) log('Agent Bridge', `v${d.version} | ${d.local_ip}`);
       return txt;
     } catch (e) {
       setAgentUi(false, null);
-      const msg = `✗ Няма връзка с агента (${agentCfg.url}).\nПричина: ${e.message}\n\nУвери се, че nexus-agent.py работи и токенът (X-Nexus-Token) е въведен точно.`;
+      const msg = `✗ Няма връзка с агента (${agentCfg.url}).\nПричина: ${e.message}`;
       if (!silent) $('agentStatusOut').textContent = msg;
       return msg;
     }
   }
-
   $('btnAgentConnect').addEventListener('click', () => checkAgent(false));
-  $('btnAgentSave').addEventListener('click', () => {
-    saveAgentCfg();
-    $('agentStatusOut').textContent = 'Настройките са запазени локално.';
-  });
-  $('copyTermuxCmd').addEventListener('click', () => {
-    copyText($('termuxCmd').textContent, $('copyTermuxCmd'), 'Копирай Termux командите', 'Копирано ✓');
+  $('btnAgentSave').addEventListener('click', () => { saveAgentCfg(); $('agentStatusOut').textContent = 'Запазено.'; });
+  $('copyTermuxCmd').addEventListener('click', () => copyText($('termuxCmd').textContent, $('copyTermuxCmd'), 'Копирай командите', 'Копирано ✓'));
+
+  // ========== STEALTH: PASSIVE INTERNETDB & FINGERPRINT ==========
+  async function doPassiveScan(target) {
+    const clean = target.trim().replace(/^https?:\/\//i, '').split('/')[0];
+    if (!clean) return 'Въведи публично IP или домейн.';
+    let d = null;
+    if (agentOnline) {
+      try { d = await agentCall('/api/passive-scan', 'POST', { target: clean }, 18000); } catch (e) {}
+    }
+    if (!d) {
+      if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(clean)) return 'За домейн свържи агента (или въведи директно IP адрес, напр. 1.1.1.1).';
+      try {
+        const r = await fetch(`https://internetdb.shodan.io/${clean}`);
+        if (r.status === 404) return `IP ${clean}: Няма индексирани отворени портове (0 пакета изпратени).`;
+        d = await r.json();
+        d.query = clean;
+      } catch (e) { return 'Грешка при InternetDB: ' + e.message; }
+    }
+    if (d.error) return '✗ ' + d.error;
+    const out = [
+      `✓ ПАСИВЕН СКАН (0 пакета към целта!)`,
+      `Цел: ${d.query || clean} → IP: ${d.ip}`,
+      `Отворени портове: ${(d.ports && d.ports.length) ? d.ports.join(', ') : 'няма индексирани'}`,
+      `Hostnames: ${(d.hostnames && d.hostnames.length) ? d.hostnames.join(', ') : '—'}`,
+      `Тагове: ${(d.tags && d.tags.length) ? d.tags.join(', ') : '—'}`,
+      `Софтуер (CPE): ${(d.cpes && d.cpes.length) ? '\n  • ' + d.cpes.join('\n  • ') : '—'}`,
+      `Известни уязвимости (CVE): ${(d.vulns && d.vulns.length) ? `\n⚠ ОТКРИТИ ${d.vulns.length} CVE:\n  • ` + d.vulns.slice(0, 25).join('\n  • ') : '✓ Няма известни CVE в InternetDB'}`
+    ].join('\n');
+    log('Passive CVE Scan', `${d.ip} | ports:${(d.ports || []).length} | CVE:${(d.vulns || []).length}`);
+    return out;
+  }
+  $('btnPassiveScan').addEventListener('click', async () => {
+    $('passiveResult').textContent = 'Пасивно запитване към Shodan InternetDB...';
+    $('passiveResult').textContent = await doPassiveScan($('passiveTarget').value);
   });
 
-  // ========== WI-FI DEVICE RADAR + INTRUDER WATCH ==========
+  $('btnFingerprint').addEventListener('click', async () => {
+    try {
+      const c = document.createElement('canvas'); c.width = 240; c.height = 60;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#123456'; ctx.fillRect(0, 0, 240, 60);
+      ctx.fillStyle = '#35ee91'; ctx.font = '16px sans-serif'; ctx.fillText('NEXUS-FP-7.0 🛡', 10, 35);
+      const fpHash = await digestHex(new TextEncoder().encode(c.toDataURL()).buffer, 'SHA-256');
+
+      let gpu = 'Скрит / недостъпен';
+      try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        const ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+        if (ext) gpu = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);
+      } catch (e) {}
+
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '—';
+      $('fpResult').textContent = [
+        `Уникален Canvas Hash: ${fpHash.slice(0, 32)}`,
+        `GPU (WebGL Renderer): ${gpu}`,
+        `Часова зона: ${tz} | Езици: ${(navigator.languages || [navigator.language]).join(', ')}`,
+        `CPU ядра: ${navigator.hardwareConcurrency || '—'} | RAM: ${navigator.deviceMemory ? navigator.deviceMemory + ' GB' : '—'}`,
+        `Екран: ${screen.width}x${screen.height} (${screen.colorDepth}-bit, ${window.devicePixelRatio || 1}x)`,
+        `DoNotTrack: ${navigator.doNotTrack || 'не е зададен'} | Touch: ${navigator.maxTouchPoints || 0}`,
+        '',
+        'Съвет: Дори при сменено IP, уникалният Canvas Hash + GPU + часова зона могат да те разпознаят. За пълна анонимност ползвай Tor Browser.'
+      ].join('\n');
+    } catch (e) { $('fpResult').textContent = 'Грешка: ' + e.message; }
+  });
+
+  // ========== ARP MITM GUARD & LOCAL HONEYPOT ==========
+  async function doArpGuard() {
+    try {
+      const d = await agentCall('/api/arp-guard', 'GET', null, 12000);
+      if (d.error) throw new Error(d.error);
+      const b = $('arpBadge');
+      if (d.alerts && d.alerts.length) {
+        b.textContent = `⚠ MITM РИСК (${d.alerts.length})`; b.classList.add('bad');
+      } else {
+        b.textContent = '✓ ЧИСТО'; b.classList.remove('bad', 'warn');
+      }
+      const lines = [
+        `Статус: ${d.status === 'CLEAN' ? '✓ ЧИСТА МРЕЖА (няма ARP дубликати)' : '⚠ ЗАСЕЧЕНА АНОМАЛИЯ!'}`,
+        `Твоето IP: ${d.local_ip} | Рутер (Gateway): ${d.gateway_ip} (${d.gateway_mac})`,
+        `Устройства в ARP таблицата: ${d.arp_count}`
+      ];
+      if (d.alerts && d.alerts.length) {
+        lines.push('\n⚠ ПРЕДУПРЕЖДЕНИЯ:');
+        d.alerts.forEach((a) => lines.push(`  • MAC ${a.mac} (${a.vendor}) отговаря за: ${a.ips.join(', ')}\n    ${a.reason}`));
+      }
+      if (d.entries && d.entries.length) {
+        lines.push('\n--- ARP Таблица ---');
+        d.entries.forEach((e) => lines.push(`  • ${e.ip}${e.is_gateway ? ' [GATEWAY]' : ''} → ${e.mac} (${e.vendor})`));
+      }
+      const out = lines.join('\n');
+      $('arpResult').textContent = out;
+      log('ARP Guard', `${d.status} | ${d.arp_count} записа`);
+      return out;
+    } catch (e) {
+      return $('arpResult').textContent = `Изисква активен агент v7.0 (${e.message}).`;
+    }
+  }
+  $('btnArpGuard').addEventListener('click', doArpGuard);
+
+  function renderHoneypot(d) {
+    if (d.error) return '✗ ' + d.error;
+    setHpUi(d);
+    const lines = [
+      `Статус: ${d.running ? 'АКТИВЕН КАПАН' : 'СПРЯН'} | Порт: ${d.port} | Режим: ${(d.mode || '').toUpperCase()}`,
+      `Хванати опити/сканирания: ${d.hits || 0}`
+    ];
+    if (d.logs && d.logs.length) {
+      lines.push('\n--- Логове на натрапници ---');
+      d.logs.forEach((x) => lines.push(`[${x.time}] ⚠ IP ${x.ip}:${x.remote_port} → порт ${x.trap_port} (${x.mode})\n  Данни: ${x.payload}`));
+    } else if (d.running) {
+      lines.push('\nКапанът слуша. Всеки опит за връзка към порт ' + d.port + ' на устройството ще се появи тук.');
+    }
+    return lines.join('\n');
+  }
+  async function doHpAction(action) {
+    try {
+      let d;
+      if (action === 'start') d = await agentCall('/api/honeypot/start', 'POST', { port: Number($('hpPort').value) || 2222, mode: $('hpMode').value }, 8000);
+      else if (action === 'stop') d = await agentCall('/api/honeypot/stop', 'POST', {}, 8000);
+      else if (action === 'clear') d = await agentCall('/api/honeypot/clear', 'POST', {}, 8000);
+      else d = await agentCall('/api/honeypot/logs', 'GET', null, 8000);
+      const out = renderHoneypot(d);
+      $('hpResult').textContent = out;
+      return out;
+    } catch (e) {
+      return $('hpResult').textContent = `Изисква активен агент v7.0 (${e.message}).`;
+    }
+  }
+  $('btnHpStart').addEventListener('click', () => doHpAction('start'));
+  $('btnHpStop').addEventListener('click', () => doHpAction('stop'));
+  $('btnHpRefresh').addEventListener('click', () => doHpAction('logs'));
+  $('btnHpClear').addEventListener('click', () => doHpAction('clear'));
+
+  // ========== TOR IP / COUNTRY SWITCHER ==========
+  function formatTorReply(d) {
+    if (d.error) return '✗ ' + d.error;
+    const tip = d.tor_ip || {};
+    if (tip.error) return `Tor статус: ${d.running ? 'РАБОТИ' : 'СПРЯН'} | Държава: ${d.country_requested || '—'}\nБележка: ${tip.error}`;
+    return `✓ TOR ТУНЕЛЪТ Е АКТИВЕН!\nНово Tor IP: ${tip.ip || '—'}\nДържава / Град: ${tip.country || '—'} (${tip.country_code || '—'}) / ${tip.city || '—'}\nВъзел: ${tip.isp || '—'}\nSOCKS5: ${d.socks_proxy || 'socks5h://127.0.0.1:9050'}`;
+  }
+  async function doTorStart(country) {
+    $('torResult').textContent = `Стартиране на Tor [${country.toUpperCase()}] (10–20 сек)...`;
+    try {
+      const d = await agentCall('/api/tor/start', 'POST', { country }, 40000);
+      setTorUi(d);
+      const out = formatTorReply(d); $('torResult').textContent = out;
+      if (d.tor_ip && d.tor_ip.ip) log('Tor Switch', `${d.tor_ip.ip} (${d.tor_ip.country_code || country})`);
+      return out;
+    } catch (e) { return $('torResult').textContent = 'Грешка (изисква агент): ' + e.message; }
+  }
+  async function doTorNewnym() {
+    $('torResult').textContent = 'Заявка за ново IP (NEWNYM)...';
+    try {
+      const d = await agentCall('/api/tor/newnym', 'POST', {}, 30000);
+      setTorUi({ running: !d.error, country_requested: d.country_requested, tor_ip: d.tor_ip });
+      return $('torResult').textContent = formatTorReply(d);
+    } catch (e) { return $('torResult').textContent = 'Грешка: ' + e.message; }
+  }
+  async function doTorStop() {
+    try { const d = await agentCall('/api/tor/stop', 'POST', {}, 10000); setTorUi(null); return $('torResult').textContent = d.message || 'Tor е спрян.'; }
+    catch (e) { return $('torResult').textContent = 'Грешка: ' + e.message; }
+  }
+  $('btnTorStart').addEventListener('click', () => doTorStart($('torCountry').value));
+  $('btnTorNewnym').addEventListener('click', doTorNewnym);
+  $('btnTorStop').addEventListener('click', doTorStop);
+  $('btnTorCompare').addEventListener('click', async () => {
+    $('torResult').textContent = 'Сравняване...';
+    let directStr = 'Неизвестно';
+    try { const d = await (await fetch('https://ipwho.is/', { cache: 'no-store' })).json(); directStr = `${d.ip} (${d.country || '—'} / ${d.city || '—'})`; if (d.ip) $('statIp').textContent = d.ip; } catch (e) {}
+    try {
+      const t = await agentCall('/api/tor/status', 'GET', null, 22000); setTorUi(t);
+      const tip = t.tor_ip || {};
+      const torStr = t.running && tip.ip ? `${tip.ip} (${tip.country || '—'} / ${tip.city || '—'})` : (tip.error || 'Tor не работи');
+      $('torResult').textContent = `Реално IP: ${directStr}\nTor IP:    ${torStr}`;
+    } catch (e) { $('torResult').textContent = `Реално IP: ${directStr}\nTor: ${e.message}`; }
+  });
+  $('btnTorFetch').addEventListener('click', async () => {
+    const url = $('torFetchUrl').value.trim(); if (!url) return;
+    $('torFetchResult').textContent = 'Заявка през Tor...';
+    try {
+      const d = await agentCall('/api/tor/fetch', 'POST', { url }, 25000);
+      if (d.error) throw new Error(d.error);
+      $('torFetchResult').textContent = `URL: ${d.url} (HTTP ${d.status})\n\n${d.preview}`;
+    } catch (e) { $('torFetchResult').textContent = 'Грешка: ' + e.message; }
+  });
+
+  // ========== WI-FI RADAR & NMAP ==========
   let lastWifiDevices = [];
-
   function renderWifiDevices(devices) {
-    const known = store.get('nexus5_known_devices', []);
-    const knownSet = new Set(known);
-    const hasBaseline = known.length > 0;
-    const list = $('wifiDevices');
-    list.innerHTML = '';
-
-    let unknownCount = 0;
+    const known = new Set(store.get('nexus7_known_devices', store.get('nexus6_known_devices', [])));
+    const hasBase = known.size > 0;
+    const list = $('wifiDevices'); list.innerHTML = '';
+    let unk = 0;
     devices.forEach((dev) => {
-      const idKey = (dev.mac && dev.mac !== '—') ? dev.mac : dev.ip;
-      const isNew = hasBaseline && !knownSet.has(idKey) && !dev.is_self;
-      if (isNew) unknownCount++;
-
-      const card = document.createElement('div');
-      card.className = 'dev-item' + (isNew ? ' unknown' : '');
-
-      const top = document.createElement('div');
-      top.className = 'dev-top';
-      const ipSpan = document.createElement('span');
-      ipSpan.className = 'dev-ip';
-      ipSpan.textContent = dev.ip + (dev.is_self ? ' (ТИ)' : '');
-      const badge = document.createElement('span');
-      badge.className = 'badge' + (isNew ? ' warn' : '');
-      badge.textContent = isNew ? '⚠ НОВО УСТРОЙСТВО' : (dev.is_self ? 'АГЕНТ' : 'АКТИВНО');
+      const key = (dev.mac && dev.mac !== '—') ? dev.mac : dev.ip;
+      const isNew = hasBase && !known.has(key) && !dev.is_self;
+      if (isNew) unk++;
+      const card = document.createElement('div'); card.className = 'dev-item' + (isNew ? ' unknown' : '');
+      const top = document.createElement('div'); top.className = 'dev-top';
+      const ipSpan = document.createElement('span'); ipSpan.className = 'dev-ip'; ipSpan.textContent = dev.ip + (dev.is_self ? ' (ТИ)' : '');
+      const badge = document.createElement('span'); badge.className = 'badge' + (isNew ? ' warn' : ''); badge.textContent = isNew ? '⚠ НОВО' : (dev.is_self ? 'АГЕНТ' : 'OK');
       top.append(ipSpan, badge);
-
-      const meta = document.createElement('div');
-      meta.className = 'dev-meta';
-      meta.textContent = `MAC: ${dev.mac}\nПроизводител: ${dev.vendor}\nИме (Host): ${dev.hostname}`;
-
-      const btns = document.createElement('div');
-      btns.className = 'dev-btns';
-
-      const bScan = document.createElement('button');
-      bScan.className = 'secondary';
-      bScan.textContent = 'Nmap портове';
-      bScan.addEventListener('click', () => {
-        $('nmapTarget').value = dev.ip;
-        show('nmap');
-        runNmapScan();
-      });
+      const meta = document.createElement('div'); meta.className = 'dev-meta';
+      meta.textContent = `MAC: ${dev.mac}\nПроизводител: ${dev.vendor}\nИме: ${dev.hostname}`;
+      const btns = document.createElement('div'); btns.className = 'dev-btns';
+      const bScan = document.createElement('button'); bScan.className = 'secondary'; bScan.textContent = 'Nmap портове';
+      bScan.addEventListener('click', () => { $('nmapTarget').value = dev.ip; show('nmap'); runNmapScan(); });
       btns.appendChild(bScan);
-
       if (dev.mac && dev.mac !== '—') {
-        const bWol = document.createElement('button');
-        bWol.className = 'secondary';
-        bWol.textContent = 'Wake-on-LAN';
-        bWol.addEventListener('click', async () => {
-          $('wolMac').value = dev.mac;
-          show('lookup');
-          await doWol(dev.mac);
-        });
+        const bWol = document.createElement('button'); bWol.className = 'secondary'; bWol.textContent = 'Wake-on-LAN';
+        bWol.addEventListener('click', async () => { $('wolMac').value = dev.mac; show('lookup'); await doWol(dev.mac); });
         btns.appendChild(bWol);
       }
-
-      card.append(top, meta, btns);
-      list.appendChild(card);
+      card.append(top, meta, btns); list.appendChild(card);
     });
-    return unknownCount;
+    return unk;
   }
-
   async function runWifiScan() {
-    $('wifiSummary').textContent = 'Сканиране на домашната Wi-Fi мрежа (отнема 5–20 сек)...';
-    $('wifiDevices').innerHTML = '';
+    $('wifiSummary').textContent = 'Сканиране на Wi-Fi...'; $('wifiDevices').innerHTML = '';
     try {
       const data = await agentCall('/api/lan-scan', 'POST', { subnet: $('wifiSubnet').value.trim() }, 70000);
       if (data.error) throw new Error(data.error);
       lastWifiDevices = data.devices || [];
       $('wifiCountBadge').textContent = `${data.count} УСТР.`;
-      const unknownCount = renderWifiDevices(lastWifiDevices);
-      const summary = [
-        `Подмрежа: ${data.subnet} | Метод: ${data.method}`,
-        `Открити устройства: ${data.count}`,
-        unknownCount > 0
-          ? `⚠ ВНИМАНИЕ: Открити са ${unknownCount} нови/непознати устройства спрямо запазения списък!`
-          : '✓ Всички устройства са изброени по-долу. Натисни „Запази като познати“, за да следиш за натрапници.'
-      ].join('\n');
-      $('wifiSummary').textContent = summary;
-      log('Wi-Fi Radar', `${data.subnet} | ${data.count} устройства (нови: ${unknownCount})`);
-      return summary + '\n' + lastWifiDevices.map((d) => `  • ${d.ip} | ${d.mac} | ${d.vendor}`).join('\n');
-    } catch (e) {
-      const err = `Грешка: ${e.message}\n\nЗа пълен списък на Wi-Fi устройствата стартирай nexus-agent.py и го свържи от раздел „Агент“.`;
-      $('wifiSummary').textContent = err;
-      return err;
-    }
+      const unk = renderWifiDevices(lastWifiDevices);
+      const s = `Подмрежа: ${data.subnet} | Метод: ${data.method}\nОткрити: ${data.count}` + (unk ? `\n⚠ ${unk} нови непознати устройства!` : '');
+      $('wifiSummary').textContent = s; log('Wi-Fi Radar', `${data.subnet} (${data.count})`);
+      return s + '\n' + lastWifiDevices.map((d) => `  • ${d.ip} | ${d.mac} | ${d.vendor}`).join('\n');
+    } catch (e) { return $('wifiSummary').textContent = 'Грешка (изисква агент): ' + e.message; }
   }
-
   $('btnWifiScan').addEventListener('click', runWifiScan);
   $('btnWifiBaseline').addEventListener('click', () => {
-    if (!lastWifiDevices.length) {
-      $('wifiSummary').textContent = 'Първо сканирай мрежата, за да запазиш познатите устройства.';
-      return;
-    }
-    const keys = lastWifiDevices.map((d) => (d.mac && d.mac !== '—') ? d.mac : d.ip);
-    store.set('nexus5_known_devices', keys);
+    if (!lastWifiDevices.length) return;
+    store.set('nexus7_known_devices', lastWifiDevices.map((d) => (d.mac && d.mac !== '—') ? d.mac : d.ip));
     renderWifiDevices(lastWifiDevices);
-    $('wifiSummary').textContent = `✓ Запазени са ${keys.length} познати устройства. Всяко ново устройство при следващ скан ще бъде маркирано!`;
+    $('wifiSummary').textContent = `✓ Запазени ${lastWifiDevices.length} познати устройства.`;
   });
 
-  // ========== NMAP PORT SCANNER ==========
-  const RISKY_PORTS = {
-    21: 'FTP (некриптиран вход)',
-    23: 'Telnet (КРИТИЧЕН риск — без криптиране)',
-    139: 'NetBIOS (споделяне в LAN)',
-    445: 'SMB (висок риск при стар софтуер)',
-    554: 'RTSP (видео поток от камера)',
-    3389: 'RDP (отдалечен работен плот)',
-    5555: 'Android ADB (опасно ако е отворен в мрежата)',
-    5900: 'VNC (отдалечен екран)'
-  };
-
+  const RISKY_PORTS = { 21:'FTP', 23:'Telnet КРИТИЧЕН', 445:'SMB', 554:'RTSP Камера', 3389:'RDP', 5555:'ADB', 5900:'VNC' };
   async function runNmapScan(targetOverride = null, portsOverride = null) {
     const target = (targetOverride || $('nmapTarget').value).trim();
-    const profile = $('nmapProfile').value;
-    const portsSpec = portsOverride !== null ? portsOverride : $('nmapPorts').value.trim();
-    const svc = $('nmapService').checked;
-    if (!target) { $('nmapResult').textContent = 'Въведи IP или домейн.'; return 'Въведи цел.'; }
-
+    if (!target) return 'Въведи цел.';
     $('nmapResult').textContent = `Сканиране на ${target}...`;
-    if (agentOnline) {
-      try {
-        const d = await agentCall('/api/nmap-scan', 'POST', {
-          target, profile, ports: portsSpec, service_detect: svc
-        }, 95000);
-        if (d.error) throw new Error(d.error);
-        const lines = [
-          `Цел: ${d.target} | Двигател: ${d.engine}`,
-          `Проверени портове: ${d.checked} | Време: ${d.duration_sec}s`,
-          `Отворени портове: ${d.open_ports.length}`,
-          ''
-        ];
-        if (!d.open_ports.length) {
-          lines.push('Няма открити отворени портове в избрания диапазон.');
-        } else {
-          d.open_ports.forEach((p) => {
-            const risk = RISKY_PORTS[p.port] ? `  ⚠ ${RISKY_PORTS[p.port]}` : '';
-            lines.push(`• ${p.port}/${p.proto}  OPEN  [${p.service}] ${p.banner ? '— ' + p.banner : ''}${risk}`);
-          });
-        }
-        const out = lines.join('\n');
-        $('nmapResult').textContent = out;
-        log('Nmap Scan', `${d.target} | ${d.open_ports.length} отворени порта (${d.engine})`);
-        return out;
-      } catch (e) {
-        $('nmapResult').textContent = 'Грешка от агента: ' + e.message;
-        return 'Грешка: ' + e.message;
-      }
-    }
-
-    // Browser fallback when agent is offline
-    const fallbackPorts = (portsSpec || '80,443,8080,8443,3000,5000').split(',')
-      .map((x) => parseInt(x.trim(), 10)).filter((x) => x > 0 && x <= 65535).slice(0, 12);
-    const lines = [`[WEB FALLBACK — агентът не е свързан]\nЦел: ${target}`];
-    for (const port of fallbackPorts) {
-      const proto = (port === 443 || port === 8443) ? 'https' : 'http';
-      const ctrl = new AbortController();
-      const to = setTimeout(() => ctrl.abort(), 1400);
-      const t0 = performance.now();
-      try {
-        await fetch(`${proto}://${target}:${port}/`, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
-        clearTimeout(to);
-        lines.push(`• Порт ${port} (${proto.toUpperCase()}): ОТГОВОРИ (${Math.round(performance.now() - t0)} ms)`);
-      } catch (e) {
-        clearTimeout(to);
-        const dt = Math.round(performance.now() - t0);
-        lines.push(`• Порт ${port}: ${e.name === 'AbortError' ? 'TIMEOUT' : 'ЗАТВОРЕН / БЛОКИРАН'} (${dt} ms)`);
-      }
-      $('nmapResult').textContent = lines.join('\n');
-    }
-    return lines.join('\n');
+    if (!agentOnline) return $('nmapResult').textContent = 'Свържи агента (⚡) за Nmap скан.';
+    try {
+      const d = await agentCall('/api/nmap-scan', 'POST', { target, profile: $('nmapProfile').value, ports: portsOverride !== null ? portsOverride : $('nmapPorts').value.trim(), service_detect: $('nmapService').checked }, 95000);
+      if (d.error) throw new Error(d.error);
+      const lines = [`Цел: ${d.target} | Двигател: ${d.engine} | Време: ${d.duration_sec}s`, `Отворени портове: ${d.open_ports.length}`, ''];
+      if (!d.open_ports.length) lines.push('Няма отворени портове в профила.');
+      else d.open_ports.forEach((p) => lines.push(`• ${p.port}/${p.proto} OPEN [${p.service}] ${p.banner || ''}${RISKY_PORTS[p.port] ? '  ⚠ ' + RISKY_PORTS[p.port] : ''}`));
+      const out = lines.join('\n'); $('nmapResult').textContent = out; log('Nmap', `${d.target} (${d.open_ports.length})`);
+      return out;
+    } catch (e) { return $('nmapResult').textContent = 'Грешка: ' + e.message; }
   }
-
   $('btnNmapScan').addEventListener('click', () => runNmapScan());
 
-  // ========== NETWORK MONITOR ==========
-  async function fetchPublicIpInfo() {
-    const c = navigator.connection || {};
-    const localInfo = [
-      `Онлайн: ${navigator.onLine ? 'Да' : 'Не'} | Тип: ${c.effectiveType || '—'}`,
-      `Скорост (Downlink): ${c.downlink ? c.downlink + ' Mbps' : '—'} | RTT: ${c.rtt ? c.rtt + ' ms' : '—'}`
-    ];
+  // ========== OSINT HARVESTER, GEOIP & SUBDOMAINS ==========
+  async function doOsintHarvest(url, useTor) {
     try {
-      const res = await fetch('https://ipwho.is/', { cache: 'no-store' });
-      const d = await res.json();
-      if (d && d.success !== false && d.ip) {
-        $('statIp').textContent = d.ip;
-        return [
-          `Публично IP: ${d.ip} (${d.type || 'IPv4'})`,
-          `Държава / Град: ${d.country || '—'} / ${d.city || '—'}`,
-          `Доставчик (ISP): ${(d.connection && d.connection.isp) || '—'}`,
-          `ASN / Орг.: AS${(d.connection && d.connection.asn) || '—'} · ${(d.connection && d.connection.org) || '—'}`,
-          `Часова зона: ${(d.timezone && d.timezone.id) || '—'}`,
-          '--- Локална телеметрия ---',
-          ...localInfo
-        ].join('\n');
-      }
-      throw new Error('fallback');
-    } catch (e) {
+      const d = await agentCall('/api/osint-harvest', 'POST', { url, use_tor: useTor }, 28000);
+      if (d.error) throw new Error(d.error);
+      const out = [
+        `URL: ${d.url} (HTTP ${d.status} | през ${d.via})`,
+        `Заглавие: ${d.title} | Generator: ${d.generator} | Форми: ${d.forms_count}`,
+        `\nИмейли (${d.emails.length}):\n` + (d.emails.length ? '  • ' + d.emails.join('\n  • ') : '  • няма'),
+        `\nТелефони (${d.phones.length}):\n` + (d.phones.length ? '  • ' + d.phones.join('\n  • ') : '  • няма'),
+        `\nAPI пътища (${d.api_paths.length}):\n` + (d.api_paths.length ? '  • ' + d.api_paths.join('\n  • ') : '  • няма'),
+        `\nСкриптове (${d.scripts.length}):\n` + (d.scripts.length ? '  • ' + d.scripts.slice(0, 15).join('\n  • ') : '  • няма'),
+        `\nВъншни линкове (${d.external_links.length}):\n` + (d.external_links.length ? '  • ' + d.external_links.slice(0, 15).join('\n  • ') : '  • няма')
+      ].join('\n');
+      log('OSINT Harvester', `${d.url} (${d.via})`);
+      return out;
+    } catch (e) { return `Изисква агент v7.0 (${e.message}).`; }
+  }
+  $('btnOsintHarvest').addEventListener('click', async () => {
+    $('osintResult').textContent = 'Извличане на OSINT данни...';
+    $('osintResult').textContent = await doOsintHarvest($('osintUrl').value, $('osintUseTor').checked);
+  });
+
+  async function doGeoLookup(target) {
+    const clean = target.trim().replace(/^https?:\/\//i, '').split('/')[0]; if (!clean) return 'Въведи IP или домейн.';
+    if (agentOnline) {
       try {
-        const r2 = await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
-        const d2 = await r2.json();
-        $('statIp').textContent = d2.ip || '—';
-        return [`Публично IP: ${d2.ip}`, ...localInfo].join('\n');
-      } catch (err) {
-        return 'Няма достъп до IP API.\n' + localInfo.join('\n');
-      }
+        const d = await agentCall('/api/geo', 'POST', { target: clean }, 15000);
+        if (!d.error) return `Цел: ${d.query} → ${d.ip}\nReverse DNS: ${d.reverse_dns}\nЛокация: ${d.country} (${d.country_code}), ${d.city}\nISP: ${d.isp} (AS${d.asn})\nКарта: https://maps.google.com/?q=${d.lat},${d.lon}`;
+      } catch (e) {}
     }
+    try {
+      const d = await (await fetch(`https://ipwho.is/${encodeURIComponent(clean)}`)).json();
+      if (d.success === false) return 'Грешка: ' + (d.message || 'Въведи IP.');
+      return `IP: ${d.ip}\nЛокация: ${d.country} (${d.country_code}), ${d.city}\nISP: ${(d.connection && d.connection.isp) || '—'}`;
+    } catch (e) { return 'Грешка: ' + e.message; }
+  }
+  $('btnGeoLookup').addEventListener('click', async () => { $('geoResult').textContent = 'GeoIP...'; $('geoResult').textContent = await doGeoLookup($('geoTarget').value); });
+
+  async function doSubdomainScan(domain) {
+    const clean = domain.trim().replace(/^https?:\/\//i, '').split('/')[0].toLowerCase();
+    if (!clean || !clean.includes('.')) return 'Въведи валиден домейн.';
+    if (agentOnline) {
+      try {
+        const d = await agentCall('/api/subdomains', 'POST', { domain: clean }, 25000);
+        if (!d.error) return `Домейн: ${d.domain} (${d.count} поддомейна)\n\n• ` + (d.subdomains.join('\n• ') || 'няма');
+      } catch (e) {}
+    }
+    try {
+      const rows = await (await fetch(`https://crt.sh/?q=%25.${encodeURIComponent(clean)}&output=json`)).json();
+      const set = new Set();
+      rows.forEach((r) => String(r.name_value || '').split('\n').forEach((s) => { s = s.trim().toLowerCase().replace(/^\*\./, ''); if (s.endsWith('.' + clean) || s === clean) set.add(s); }));
+      return `Домейн: ${clean} (${set.size})\n\n• ` + ([...set].sort().slice(0, 100).join('\n• ') || 'няма');
+    } catch (e) { return 'crt.sh грешка: ' + e.message; }
+  }
+  $('btnSubScan').addEventListener('click', async () => { $('subResult').textContent = 'Търсене в crt.sh...'; $('subResult').textContent = await doSubdomainScan($('subDomain').value); });
+
+  // ========== EXIF EXTRACTOR & SCRUBBER + EMAIL FORENSICS ==========
+  function parseJpegExif(buf) {
+    const dv = new DataView(buf);
+    if (dv.byteLength < 12 || dv.getUint16(0, false) !== 0xFFD8) return { note: 'Файлът не е JPEG (PNG/WebP обикновено нямат стандартен EXIF GPS блок).' };
+    let off = 2;
+    while (off + 4 < dv.byteLength) {
+      const marker = dv.getUint16(off, false); off += 2;
+      if (marker === 0xFFE1) {
+        const len = dv.getUint16(off, false);
+        if (dv.getUint32(off + 2, false) === 0x45786966) {
+          const tiff = off + 8;
+          const le = dv.getUint16(tiff, false) === 0x4949;
+          const g16 = (p) => dv.getUint16(p, le);
+          const g32 = (p) => dv.getUint32(p, le);
+          const getStr = (p, n) => {
+            let s = ''; for (let i = 0; i < n; i++) { const c = dv.getUint8(p + i); if (c === 0) break; s += String.fromCharCode(c); }
+            return s.trim();
+          };
+          const getRat = (p) => { const den = g32(p + 4); return den ? g32(p) / den : 0; };
+          const readIfd = (ifdOff) => {
+            const out = {};
+            const cnt = g16(tiff + ifdOff);
+            for (let i = 0; i < cnt; i++) {
+              const e = tiff + ifdOff + 2 + i * 12;
+              if (e + 12 > dv.byteLength) break;
+              const tag = g16(e), type = g16(e + 2), num = g32(e + 4);
+              const valOff = (num * (type === 5 ? 8 : type === 4 ? 4 : type === 3 ? 2 : 1) > 4) ? tiff + g32(e + 8) : e + 8;
+              if (type === 2) out[tag] = getStr(valOff, num);
+              else if (type === 4) out[tag] = g32(valOff);
+              else if (type === 3) out[tag] = g16(valOff);
+              else if (type === 5) {
+                const arr = []; for (let k = 0; k < Math.min(num, 4); k++) arr.push(getRat(valOff + k * 8));
+                out[tag] = arr;
+              }
+            }
+            return out;
+          };
+          const ifd0 = readIfd(g32(tiff + 4));
+          const res = {
+            make: ifd0[0x010F] || '—', model: ifd0[0x0110] || '—',
+            software: ifd0[0x0131] || '—', datetime: ifd0[0x0132] || '—'
+          };
+          if (ifd0[0x8825]) {
+            const gps = readIfd(ifd0[0x8825]);
+            if (gps[2] && gps[4]) {
+              const dms = (a) => a[0] + (a[1] || 0) / 60 + (a[2] || 0) / 3600;
+              let lat = dms(gps[2]), lon = dms(gps[4]);
+              if (gps[1] === 'S') lat = -lat;
+              if (gps[3] === 'W') lon = -lon;
+              res.gps = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+              res.map = `https://maps.google.com/?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
+            }
+          }
+          return res;
+        }
+        off += len;
+      } else if ((marker & 0xFF00) !== 0xFF00 || marker === 0xFFDA) break;
+      else off += dv.getUint16(off, false);
+    }
+    return { note: '✓ Не са открити EXIF метаданни в тази снимка (чиста е).' };
   }
 
-  $('btnIpScan').addEventListener('click', async () => {
-    $('ipResult').textContent = 'Сканиране...';
-    const text = await fetchPublicIpInfo();
-    $('ipResult').textContent = text;
-    log('IP Scan', text.split('\n')[0]);
+  $('btnExifRead').addEventListener('click', async () => {
+    const f = $('exifFile').files[0];
+    if (!f) { $('exifResult').textContent = 'Избери снимка.'; return; }
+    try {
+      const info = parseJpegExif(await f.arrayBuffer());
+      if (info.note) { $('exifResult').textContent = `${f.name}\n${info.note}`; return; }
+      $('exifResult').textContent = [
+        `Файл: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`,
+        `Производител: ${info.make}`,
+        `Модел устройство: ${info.model}`,
+        `Софтуер: ${info.software}`,
+        `Дата на заснемане: ${info.datetime}`,
+        info.gps ? `\n⚠ ОТКРИТИ GPS КООРДИНАТИ: ${info.gps}\nКарта: ${info.map}\nПрепоръка: Натисни „Изчисти EXIF & Изтегли“ преди изпращане!` : '\n✓ Няма вградени GPS координати.'
+      ].join('\n');
+    } catch (e) { $('exifResult').textContent = 'Грешка при четене на EXIF: ' + e.message; }
   });
 
-  // Live Ping Graph
-  let pingTimer = null;
-  let pingSamples = [];
-  document.querySelectorAll('[data-ping-preset]').forEach((btn) => {
-    btn.addEventListener('click', () => { $('pingTarget').value = btn.dataset.pingPreset; });
+  $('btnExifScrub').addEventListener('click', () => {
+    const f = $('exifFile').files[0];
+    if (!f) { $('exifResult').textContent = 'Избери снимка за почистване.'; return; }
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      const cleanUrl = c.toDataURL('image/jpeg', 0.94);
+      const a = document.createElement('a'); a.href = cleanUrl; a.download = 'clean-no-exif.jpg';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      $('exifResult').textContent = `✓ EXIF, GPS и данните за камерата са напълно изтрити!\nИзтеглен файл: clean-no-exif.jpg (${img.width}x${img.height})`;
+      log('EXIF Scrub', f.name);
+    };
+    img.src = url;
   });
 
+  $('btnEmailAnalyze').addEventListener('click', () => {
+    const raw = $('emailHeaders').value;
+    if (!raw.trim()) { $('emailResult').textContent = 'Постави суровите хедъри на имейла.'; return; }
+    const getH = (name) => { const m = raw.match(new RegExp('^' + name + ':\\s*(.+)$', 'im')); return m ? m[1].trim() : '—'; };
+    const from = getH('From'), ret = getH('Return-Path'), auth = getH('Authentication-Results'), subj = getH('Subject');
+    const ips = [...new Set(raw.match(/\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g) || [])]
+      .filter((ip) => !ip.startsWith('127.') && !ip.startsWith('10.') && !ip.startsWith('192.168.'));
+    const spf = /spf=pass/i.test(raw) ? '✓ PASS' : (/spf=(fail|softfail)/i.test(raw) ? '⚠ FAIL' : 'неясен');
+    const dkim = /dkim=pass/i.test(raw) ? '✓ PASS' : (/dkim=fail/i.test(raw) ? '⚠ FAIL' : 'неясен');
+    const dmarc = /dmarc=pass/i.test(raw) ? '✓ PASS' : (/dmarc=fail/i.test(raw) ? '⚠ FAIL' : 'неясен');
+    const fromDom = (from.match(/@([a-z0-9.\-]+)/i) || [])[1] || '';
+    const retDom = (ret.match(/@([a-z0-9.\-]+)/i) || [])[1] || '';
+    const mismatch = fromDom && retDom && fromDom.toLowerCase() !== retDom.toLowerCase();
+
+    $('emailResult').textContent = [
+      `От (From): ${from}`,
+      `Return-Path: ${ret}`,
+      `Тема: ${subj}`,
+      mismatch ? `⚠ НЕСЪОТВЕТСТВИЕ: From (${fromDom}) ≠ Return-Path (${retDom}) — възможен spoofing!` : '✓ Домейните From и Return-Path съвпадат (или липсва Return-Path).',
+      `\nАвтентикация:\n  • SPF: ${spf} | DKIM: ${dkim} | DMARC: ${dmarc}`,
+      `\nОткрити публични IP адреси по маршрута (${ips.length}):\n  • ` + (ips.length ? ips.join('\n  • ') : 'няма'),
+      auth !== '—' ? `\nAuthentication-Results:\n${auth}` : ''
+    ].filter(Boolean).join('\n');
+  });
+
+  // ========== NETWORK, SPEED, PING, WEBRTC, AUDIT, DNS, CIDR ==========
+  async function runSpeedTest() {
+    $('speedBadge').textContent = 'ТЕСТ...'; $('speedResult').textContent = 'Измерване (5 MB)...';
+    try {
+      const tL = performance.now();
+      await fetch('https://speed.cloudflare.com/__down?bytes=10000&_nx=' + Date.now(), { cache: 'no-store' });
+      const lat = Math.round(performance.now() - tL);
+      const t0 = performance.now();
+      const buf = await (await fetch('https://speed.cloudflare.com/__down?bytes=5000000&_nx=' + Date.now(), { cache: 'no-store' })).arrayBuffer();
+      const sec = (performance.now() - t0) / 1000;
+      const mbps = ((buf.byteLength * 8) / (sec * 1e6)).toFixed(2);
+      $('speedBadge').textContent = `${mbps} Mbps`;
+      return $('speedResult').textContent = `✓ Download: ${mbps} Mbps (${(buf.byteLength / (sec * 1048576)).toFixed(2)} MB/s)\nPing: ${lat} ms | Време: ${sec.toFixed(2)}s`;
+    } catch (e) { $('speedBadge').textContent = 'ГРЕШКА'; return $('speedResult').textContent = 'Грешка: ' + e.message; }
+  }
+  $('btnSpeedTest').addEventListener('click', runSpeedTest);
+
+  async function fetchPublicIpInfo() {
+    try {
+      const d = await (await fetch('https://ipwho.is/', { cache: 'no-store' })).json();
+      if (d && d.ip) {
+        $('statIp').textContent = d.ip;
+        return `Публично IP: ${d.ip}\nЛокация: ${d.country || '—'} / ${d.city || '—'}\nISP: ${(d.connection && d.connection.isp) || '—'} (AS${(d.connection && d.connection.asn) || '—'})`;
+      }
+    } catch (e) {}
+    return 'Няма достъп до IP API.';
+  }
+  $('btnIpScan').addEventListener('click', async () => { $('ipResult').textContent = await fetchPublicIpInfo(); });
+
+  let pingTimer = null, pingSamples = [];
+  document.querySelectorAll('[data-ping-preset]').forEach((b) => b.addEventListener('click', () => { $('pingTarget').value = b.dataset.pingPreset; }));
   function drawPingGraph() {
-    const canvas = $('pingCanvas');
-    const ctx = canvas.getContext('2d');
-    const w = canvas.width, h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = '#163021';
+    const c = $('pingCanvas'), ctx = c.getContext('2d'), w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h); ctx.strokeStyle = '#163021';
     for (let y = 25; y < h; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
     if (pingSamples.length < 2) return;
-    const vals = pingSamples.filter((x) => x >= 0);
-    const maxVal = Math.max(100, ...(vals.length ? vals : [100]));
-    const step = w / Math.max(29, pingSamples.length - 1);
-    ctx.beginPath();
-    ctx.strokeStyle = '#35ee91';
-    ctx.lineWidth = 2.5;
-    pingSamples.forEach((ms, i) => {
-      const x = i * step;
-      const y = ms < 0 ? h - 8 : h - 14 - ((ms / maxVal) * (h - 28));
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    });
+    const vals = pingSamples.filter((x) => x >= 0), maxV = Math.max(100, ...(vals.length ? vals : [100])), step = w / Math.max(29, pingSamples.length - 1);
+    ctx.beginPath(); ctx.strokeStyle = '#35ee91'; ctx.lineWidth = 2.5;
+    pingSamples.forEach((ms, i) => { const x = i * step, y = ms < 0 ? h - 8 : h - 14 - ((ms / maxV) * (h - 28)); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
     ctx.stroke();
-    ctx.lineTo((pingSamples.length - 1) * step, h);
-    ctx.lineTo(0, h);
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(53,238,145,0.12)';
-    ctx.fill();
   }
-
   async function measureOnce(url) {
-    const sep = url.includes('?') ? '&' : '?';
-    const ctrl = new AbortController();
-    const to = setTimeout(() => ctrl.abort(), 4000);
-    const t0 = performance.now();
-    try {
-      await fetch(`${url}${sep}_nx=${Date.now()}`, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
-      clearTimeout(to);
-      return Math.round(performance.now() - t0);
-    } catch (e) {
-      clearTimeout(to);
-      return -1;
-    }
+    const sep = url.includes('?') ? '&' : '?', ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 4000), t0 = performance.now();
+    try { await fetch(`${url}${sep}_nx=${Date.now()}`, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal }); clearTimeout(to); return Math.round(performance.now() - t0); }
+    catch (e) { clearTimeout(to); return -1; }
   }
-
   async function pingTick() {
-    const url = $('pingTarget').value.trim();
-    if (!url) return;
-    const ms = await measureOnce(url);
-    pingSamples.push(ms);
-    if (pingSamples.length > 30) pingSamples.shift();
+    const url = $('pingTarget').value.trim(); if (!url) return;
+    const ms = await measureOnce(url); pingSamples.push(ms); if (pingSamples.length > 30) pingSamples.shift();
     drawPingGraph();
-    const ok = pingSamples.filter((x) => x >= 0);
-    const lost = pingSamples.length - ok.length;
-    const avg = ok.length ? Math.round(ok.reduce((a, b) => a + b, 0) / ok.length) : 0;
-    const min = ok.length ? Math.min(...ok) : 0;
-    const max = ok.length ? Math.max(...ok) : 0;
-    let jitter = 0;
-    for (let i = 1; i < ok.length; i++) jitter += Math.abs(ok[i] - ok[i - 1]);
-    jitter = ok.length > 1 ? Math.round(jitter / (ok.length - 1)) : 0;
-    if (ms >= 0) $('statPing').textContent = ms + ' ms';
-    $('pingResult').textContent = [
-      `Цел: ${url}`,
-      `Последен: ${ms >= 0 ? ms + ' ms' : 'TIMEOUT'}`,
-      `Min / Avg / Max: ${min} / ${avg} / ${max} ms | Jitter: ${jitter} ms`,
-      `Проби: ${pingSamples.length} | Загубени: ${lost} (${Math.round((lost / pingSamples.length) * 100)}%)`
-    ].join('\n');
+    const ok = pingSamples.filter((x) => x >= 0), avg = ok.length ? Math.round(ok.reduce((a, b) => a + b, 0) / ok.length) : 0;
+    $('pingResult').textContent = `Последен: ${ms >= 0 ? ms + ' ms' : 'TIMEOUT'} | Avg: ${avg} ms | Загубени: ${pingSamples.length - ok.length}/${pingSamples.length}`;
   }
-
-  $('startPing').addEventListener('click', () => {
-    if (pingTimer) clearInterval(pingTimer);
-    pingSamples = [];
-    $('pingBadge').textContent = 'АКТИВЕН';
-    pingTick();
-    pingTimer = setInterval(pingTick, 1500);
-  });
-  $('stopPing').addEventListener('click', () => {
-    if (pingTimer) clearInterval(pingTimer);
-    pingTimer = null;
-    $('pingBadge').textContent = 'СПРЯН';
-  });
+  $('startPing').addEventListener('click', () => { if (pingTimer) clearInterval(pingTimer); pingSamples = []; $('pingBadge').textContent = 'АКТИВЕН'; pingTick(); pingTimer = setInterval(pingTick, 1500); });
+  $('stopPing').addEventListener('click', () => { if (pingTimer) clearInterval(pingTimer); pingTimer = null; $('pingBadge').textContent = 'СПРЯН'; });
 
   $('btnWebRtc').addEventListener('click', () => {
-    const out = $('webrtcResult');
-    const RTCPeer = window.RTCPeerConnection || window.webkitRTCPeerConnection;
-    if (!RTCPeer) { out.textContent = 'Браузърът не поддържа WebRTC.'; return; }
-    out.textContent = 'Събиране на ICE кандидати (3 сек)...';
-    const found = new Set();
+    const out = $('webrtcResult'), RTCPeer = window.RTCPeerConnection || window.webkitRTCPeerConnection;
+    if (!RTCPeer) { out.textContent = 'Няма WebRTC.'; return; }
+    out.textContent = 'Проверка (3 сек)...'; const found = new Set();
     try {
-      const pc = new RTCPeer({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
-      pc.createDataChannel('nx');
-      pc.onicecandidate = (e) => {
-        if (!e || !e.candidate) return;
-        const m = e.candidate.candidate.match(/([0-9]{1,3}(\.[0-9]{1,3}){3}|[a-f0-9:]+:[a-f0-9:]+|[a-z0-9-]+\.local)/gi);
-        if (m) m.forEach((x) => found.add(x));
-      };
+      const pc = new RTCPeer({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] }); pc.createDataChannel('nx');
+      pc.onicecandidate = (e) => { if (!e || !e.candidate) return; const m = e.candidate.candidate.match(/([0-9]{1,3}(\.[0-9]{1,3}){3}|[a-f0-9:]+:[a-f0-9:]+|[a-z0-9-]+\.local)/gi); if (m) m.forEach((x) => found.add(x)); };
       pc.createOffer().then((o) => pc.setLocalDescription(o)).catch(() => {});
-      setTimeout(() => {
-        try { pc.close(); } catch (e) {}
-        out.textContent = found.size
-          ? 'Открити WebRTC кандидати:\n• ' + [...found].join('\n• ')
-          : '✓ Не са засечени изтекли IP адреси през WebRTC.';
-        log('WebRTC Test', `Кандидати: ${found.size}`);
-      }, 3000);
+      setTimeout(() => { try { pc.close(); } catch (e) {} out.textContent = found.size ? 'Открити WebRTC кандидати:\n• ' + [...found].join('\n• ') : '✓ Няма изтекли IP адреси.'; }, 3000);
     } catch (e) { out.textContent = 'Грешка: ' + e.message; }
   });
 
-  // ========== WEB, SSL, TRACEROUTE, WHOIS ==========
   async function doHeadersAudit(url) {
     try {
-      const d = await agentCall('/api/http-headers', 'POST', { url }, 15000);
-      if (d.error) throw new Error(d.error);
-      const lines = [
-        `URL: ${d.url} (HTTP ${d.status})`,
-        `ОЦЕНКА: ${d.grade} (${d.score}/100)`,
-        '',
-        '✓ Налични защитни хедъри:',
-        ...(Object.keys(d.present).length ? Object.entries(d.present).map(([k, v]) => `  • ${k}: ${v.slice(0, 80)}`) : ['  • (няма)']),
-        '',
-        '⚠ Липсващи защитни хедъри:',
-        ...(d.missing.length ? d.missing.map((x) => `  • ${x}`) : ['  • Няма липсващи!'])
-      ];
-      if (d.server_leaks && Object.keys(d.server_leaks).length) {
-        lines.push('', 'ℹ Разкрита сървърна информация:', ...Object.entries(d.server_leaks).map(([k, v]) => `  • ${k}: ${v}`));
-      }
-      log('HTTP Headers', `${d.url} -> ${d.grade} (${d.score}/100)`);
+      const d = await agentCall('/api/http-headers', 'POST', { url }, 20000); if (d.error) throw new Error(d.error);
+      const lines = [`URL: ${d.url} (HTTP ${d.status})\nОЦЕНКА: ${d.grade} (${d.score}/100)`];
+      if (d.tech && d.tech.length) lines.push(`Стек: ${d.tech.join(', ')}`);
+      lines.push('\n✓ Защитни хедъри:\n' + (Object.keys(d.present).length ? Object.entries(d.present).map(([k, v]) => `  • ${k}: ${v.slice(0, 75)}`).join('\n') : '  • няма'));
+      lines.push('\n⚠ Липсващи:\n' + (d.missing.length ? d.missing.map((x) => `  • ${x}`).join('\n') : '  • няма'));
+      if (d.cookie_issues && d.cookie_issues.length) lines.push('\n⚠ Cookies:\n  • ' + d.cookie_issues.join('\n  • '));
       return lines.join('\n');
-    } catch (e) {
-      return `Изисква активен агент (${e.message}).`;
-    }
+    } catch (e) { return `Изисква агент (${e.message}).`; }
   }
-
-  $('btnHdrAudit').addEventListener('click', async () => {
-    $('hdrResult').textContent = 'Одит на HTTP хедъри...';
-    $('hdrResult').textContent = await doHeadersAudit($('hdrUrl').value);
-  });
+  $('btnHdrAudit').addEventListener('click', async () => { $('hdrResult').textContent = await doHeadersAudit($('hdrUrl').value); });
 
   async function doSslInspect(host) {
     try {
-      const d = await agentCall('/api/ssl-inspect', 'POST', { host }, 15000);
-      if (d.error) throw new Error(d.error);
-      const out = [
-        `Хост: ${d.host}:${d.port}`,
-        `TLS протокол: ${d.tls_version} | Шифър: ${d.cipher}`,
-        `Сертификат за (CN): ${d.subject_cn}`,
-        `Издател: ${d.issuer_org}`,
-        `Валиден от: ${d.valid_from}`,
-        `Валиден до: ${d.valid_to} (${d.days_left} дни остават)`,
-        d.sans && d.sans.length ? `SAN домейни: ${d.sans.join(', ')}` : ''
-      ].filter(Boolean).join('\n');
-      log('SSL Inspect', `${d.host} | ${d.tls_version} | ${d.days_left} дни`);
-      return out;
-    } catch (e) {
-      return `Изисква активен агент (${e.message}).`;
-    }
+      const d = await agentCall('/api/ssl-inspect', 'POST', { host }, 15000); if (d.error) throw new Error(d.error);
+      return `Хост: ${d.host}:${d.port} | ${d.tls_version}\nCN: ${d.subject_cn} | Издател: ${d.issuer_org}\nВалиден до: ${d.valid_to} (${d.days_left} дни)`;
+    } catch (e) { return `Изисква агент (${e.message}).`; }
   }
+  $('btnSslInspect').addEventListener('click', async () => { $('sslResult').textContent = await doSslInspect($('sslHost').value); });
 
-  $('btnSslInspect').addEventListener('click', async () => {
-    $('sslResult').textContent = 'Проверка на TLS сертификат...';
-    $('sslResult').textContent = await doSslInspect($('sslHost').value);
-  });
+  async function doTraceroute(t) {
+    try { const d = await agentCall('/api/traceroute', 'POST', { target: t }, 50000); return d.error ? '✗ ' + d.error : d.output; }
+    catch (e) { return `Изисква агент (${e.message}).`; }
+  }
+  $('btnTrace').addEventListener('click', async () => { $('traceResult').textContent = 'Traceroute...'; $('traceResult').textContent = await doTraceroute($('traceHost').value); });
 
-  async function doTraceroute(target) {
+  async function doWhois(q) {
+    const clean = q.trim().replace(/^https?:\/\//i, '').split('/')[0]; if (!clean) return 'Въведи цел.';
+    if (agentOnline) { try { const d = await agentCall('/api/whois', 'POST', { query: clean }, 20000); if (!d.error) return `[${d.source}]\n${d.output}`; } catch (e) {} }
     try {
-      const d = await agentCall('/api/traceroute', 'POST', { target }, 50000);
-      if (d.error) throw new Error(d.error);
-      log('Traceroute', d.target);
-      return d.output;
-    } catch (e) {
-      return `Изисква активен агент (${e.message}).`;
-    }
+      const d = await (await fetch(/^\d{1,3}(\.\d{1,3}){3}$/.test(clean) ? `https://rdap.org/ip/${clean}` : `https://rdap.org/domain/${clean}`)).json();
+      return `[RDAP] ${d.ldhName || d.name || clean}\nСтатус: ${(d.status || []).join(', ')}`;
+    } catch (e) { return 'Грешка: ' + e.message; }
   }
+  $('btnWhois').addEventListener('click', async () => { $('whoisResult').textContent = await doWhois($('whoisQuery').value); });
 
-  $('btnTrace').addEventListener('click', async () => {
-    $('traceResult').textContent = 'Проследяване на маршрута (10–30 сек)...';
-    $('traceResult').textContent = await doTraceroute($('traceHost').value);
-  });
-
-  async function doWhois(query) {
-    const clean = query.trim().replace(/^https?:\/\//i, '').split('/')[0];
-    if (!clean) return 'Въведи домейн или IP.';
-    if (agentOnline) {
-      try {
-        const d = await agentCall('/api/whois', 'POST', { query: clean }, 20000);
-        if (!d.error) { log('WHOIS', clean); return `[${d.source}]\n${d.output}`; }
-      } catch (e) {}
-    }
-    // Direct browser RDAP (works on GitHub Pages without agent!)
-    try {
-      const isIp = /^\d{1,3}(\.\d{1,3}){3}$/.test(clean);
-      const r = await fetch(isIp ? `https://rdap.org/ip/${clean}` : `https://rdap.org/domain/${clean}`);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const d = await r.json();
-      const lines = [
-        `[RDAP Direct] ${d.ldhName || d.name || clean}`,
-        `Handle: ${d.handle || '—'}`,
-        `Статус: ${(d.status || []).join(', ') || '—'}`
-      ];
-      if (d.events && d.events.length) {
-        lines.push('Събития:');
-        d.events.forEach((ev) => lines.push(`  • ${ev.eventAction}: ${ev.eventDate}`));
-      }
-      if (d.nameservers && d.nameservers.length) {
-        lines.push('Name Servers: ' + d.nameservers.map((n) => n.ldhName).filter(Boolean).join(', '));
-      }
-      log('RDAP', clean);
-      return lines.join('\n');
-    } catch (e) {
-      return 'Грешка при RDAP/WHOIS: ' + e.message;
-    }
-  }
-
-  $('btnWhois').addEventListener('click', async () => {
-    $('whoisResult').textContent = 'Извличане на WHOIS/RDAP...';
-    $('whoisResult').textContent = await doWhois($('whoisQuery').value);
-  });
-
-  // ========== DNS & CIDR ==========
-  async function dohQuery(domain, type) {
-    const r = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=${encodeURIComponent(type)}`);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  }
-
-  async function runDnsLookup(domain, type) {
-    const clean = domain.trim().replace(/^https?:\/\//i, '').split('/')[0].toLowerCase();
-    if (!clean || !clean.includes('.')) return 'Въведи валиден домейн.';
-    const types = type === 'ALL' ? ['A', 'AAAA', 'MX', 'NS', 'TXT'] : [type];
-    const out = [`Домейн: ${clean}`];
+  async function runDnsLookup(dom, type) {
+    const clean = dom.trim().replace(/^https?:\/\//i, '').split('/')[0].toLowerCase(); if (!clean || !clean.includes('.')) return 'Невалиден домейн.';
+    const types = type === 'ALL' ? ['A', 'AAAA', 'MX', 'NS', 'TXT'] : [type]; const out = [`Домейн: ${clean}`];
     for (const t of types) {
-      try {
-        const data = await dohQuery(clean, t);
-        out.push(`\n[${t}]`);
-        if (data.Answer && data.Answer.length) data.Answer.forEach((a) => out.push(`  • ${a.data} (TTL ${a.TTL}s)`));
-        else out.push('  • няма записи');
-      } catch (e) { out.push(`\n[${t}] грешка`); }
-    }
-    if (type === 'ALL') {
-      try {
-        const dm = await dohQuery('_dmarc.' + clean, 'TXT');
-        out.push('\n[DMARC]');
-        if (dm.Answer && dm.Answer.length) dm.Answer.forEach((a) => out.push(`  • ${a.data}`));
-        else out.push('  • ⚠ Няма DMARC запис');
-      } catch (e) {}
+      try { const d = await (await fetch(`https://dns.google/resolve?name=${encodeURIComponent(clean)}&type=${t}`)).json(); out.push(`\n[${t}]`); if (d.Answer) d.Answer.forEach((a) => out.push(`  • ${a.data}`)); else out.push('  • няма'); } catch (e) {}
     }
     return out.join('\n');
   }
+  $('btnDns').addEventListener('click', async () => { $('dnsResult').textContent = await runDnsLookup($('dnsDomain').value, $('dnsType').value); });
 
-  $('btnDns').addEventListener('click', async () => {
-    $('dnsResult').textContent = 'DNS-over-HTTPS заявка...';
-    const r = await runDnsLookup($('dnsDomain').value, $('dnsType').value);
-    $('dnsResult').textContent = r;
-    log('DNS Recon', $('dnsDomain').value.trim());
-  });
-
-  function calcCidr(input) {
-    const m = input.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
-    if (!m) return 'Невалиден формат (напр. 192.168.1.0/24).';
-    const oct = [1, 2, 3, 4].map((i) => Number(m[i]));
-    const prefix = Number(m[5]);
-    if (oct.some((x) => x > 255) || prefix < 0 || prefix > 32) return 'Невалиден IP или префикс.';
-    const ipInt = (((oct[0] << 24) >>> 0) + (oct[1] << 16) + (oct[2] << 8) + oct[3]) >>> 0;
-    const mask = prefix === 0 ? 0 : ((0xffffffff << (32 - prefix)) >>> 0);
-    const wild = (~mask) >>> 0;
-    const net = (ipInt & mask) >>> 0;
-    const bcast = (net | wild) >>> 0;
-    const toIp = (n) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
-    const total = Math.pow(2, 32 - prefix);
-    const usable = prefix >= 31 ? total : Math.max(0, total - 2);
-    const first = prefix >= 31 ? net : (net + 1) >>> 0;
-    const last = prefix >= 31 ? bcast : (bcast - 1) >>> 0;
-    return [
-      `CIDR: ${toIp(net)}/${prefix}`,
-      `Мрежа: ${toIp(net)} | Broadcast: ${toIp(bcast)}`,
-      `Маска: ${toIp(mask)} | Wildcard: ${toIp(wild)}`,
-      `Диапазон: ${toIp(first)} – ${toIp(last)}`,
-      `Хостове: ${usable.toLocaleString('bg-BG')} (общо ${total.toLocaleString('bg-BG')})`
-    ].join('\n');
+  function calcCidr(inp) {
+    const m = inp.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/); if (!m) return 'Формат: 192.168.0.0/24';
+    const o = [1,2,3,4].map((i) => Number(m[i])), p = Number(m[5]);
+    const ip = (((o[0]<<24)>>>0)+(o[1]<<16)+(o[2]<<8)+o[3])>>>0, mask = p===0?0:((0xffffffff<<(32-p))>>>0), w = (~mask)>>>0, net = (ip&mask)>>>0, bc = (net|w)>>>0;
+    const toIp = (n) => [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
+    return `CIDR: ${toIp(net)}/${p}\nМрежа: ${toIp(net)} | Broadcast: ${toIp(bc)}\nМаска: ${toIp(mask)} | Хостове: ${Math.max(0, Math.pow(2, 32-p)-2)}`;
   }
-
   $('btnCidr').addEventListener('click', () => { $('cidrResult').textContent = calcCidr($('cidrInput').value); });
 
-  // ========== MAC, PORT DB & WAKE-ON-LAN ==========
-  const OUI_LOCAL = {
-    '14:CC:20': 'TP-Link', '18:D6:C7': 'TP-Link', '50:C7:BF': 'TP-Link', '60:32:B1': 'TP-Link',
-    '98:DA:C4': 'TP-Link', 'AC:84:C6': 'TP-Link', 'B0:4E:26': 'TP-Link', 'D8:0D:17': 'TP-Link',
-    'F4:F2:6D': 'TP-Link', 'DC:A6:32': 'Raspberry Pi', 'B8:27:EB': 'Raspberry Pi', 'E4:5F:01': 'Raspberry Pi',
-    '24:0A:C4': 'Espressif (Smart IoT)', '30:AE:A4': 'Espressif (Smart IoT)',
-    '28:6C:07': 'Xiaomi', '34:CE:00': 'Xiaomi', '50:EC:50': 'Xiaomi', '78:11:DC': 'Xiaomi',
-    '00:1B:63': 'Apple', '3C:22:FB': 'Apple', 'A4:83:E7': 'Apple', 'F0:18:98': 'Apple',
-    '00:12:FB': 'Samsung', '24:4B:03': 'Samsung', '50:01:BB': 'Samsung', 'CC:07:AB': 'Samsung',
-    '48:46:FB': 'Huawei / Honor', '70:8C:B6': 'Huawei / Honor', 'B4:EF:39': 'Honor', 'D8:C4:97': 'Honor',
-    '1C:77:F6': 'OPPO', '38:29:5A': 'OPPO', 'A0:91:A2': 'OPPO',
-    '3C:97:0E': 'Lenovo', '54:EE:75': 'Lenovo', '00:80:77': 'Brother Printer', '30:05:5C': 'Brother Printer',
-    '00:1E:8F': 'Canon', '04:D9:F5': 'ASUS', '40:B0:76': 'ASUS', 'CC:2D:E0': 'MikroTik',
-    '44:D9:E7': 'Ubiquiti', '78:8A:20': 'Ubiquiti', '00:0C:29': 'VMware', '08:00:27': 'VirtualBox'
-  };
-
-  const PORT_DB = [
-    [21, 'FTP', 'Прехвърляне на файлове без криптиране', 'ВИСОК'],
-    [22, 'SSH', 'Криптиран отдалечен терминал', 'НИСЪК (ползвай ключове)'],
-    [23, 'Telnet', 'Некриптиран терминал (остарял)', 'КРИТИЧЕН'],
-    [25, 'SMTP', 'Изпращане на електронна поща', 'СРЕДЕН'],
-    [53, 'DNS', 'Преобразуване на домейни в IP', 'СРЕДЕН'],
-    [80, 'HTTP', 'Некриптиран уеб трафик', 'СРЕДЕН'],
-    [110, 'POP3', 'Получаване на поща (некриптирано)', 'ВИСОК'],
-    [139, 'NetBIOS', 'Windows локално споделяне', 'ВИСОК'],
-    [143, 'IMAP', 'Достъп до поща (некриптирано)', 'СРЕДЕН'],
-    [161, 'SNMP', 'Мониторинг на рутери/суичове', 'ВИСОК (ако е публичен)'],
-    [443, 'HTTPS', 'Криптиран уеб трафик (TLS)', 'НИСЪК'],
-    [445, 'SMB', 'Windows файлово споделяне', 'КРИТИЧЕН (ако е изложен)'],
-    [554, 'RTSP', 'Видео стрийм от IP камери', 'ВИСОК (често без парола)'],
-    [631, 'IPP', 'Мрежов печат (CUPS)', 'СРЕДЕН'],
-    [1433, 'MSSQL', 'Microsoft SQL база данни', 'ВИСОК'],
-    [1883, 'MQTT', 'IoT брокер за умни устройства', 'ВИСОК (ако е без TLS/парола)'],
-    [3306, 'MySQL', 'MySQL / MariaDB база данни', 'ВИСОК'],
-    [3389, 'RDP', 'Windows Remote Desktop', 'КРИТИЧЕН (ако е в интернет)'],
-    [5000, 'UPnP/Web', 'Локални API / NAS панели', 'СРЕДЕН'],
-    [5432, 'PostgreSQL', 'PostgreSQL база данни', 'ВИСОК'],
-    [5555, 'ADB', 'Android Debug Bridge по Wi-Fi', 'КРИТИЧЕН'],
-    [5900, 'VNC', 'Отдалечен работен плот', 'ВИСОК'],
-    [6379, 'Redis', 'In-memory база (често без парола)', 'КРИТИЧЕН'],
-    [8080, 'HTTP-Alt', 'Уеб прокси / рутер админ', 'СРЕДЕН'],
-    [8443, 'HTTPS-Alt', 'Алтернативен HTTPS админ панел', 'НИСЪК'],
-    [8787, 'NEXUS', 'Локален NEXUS NETOPS агент', 'НИСЪК (само с токен)'],
-    [9100, 'JetDirect', 'Директен печат (принтери)', 'СРЕДЕН'],
-    [27017, 'MongoDB', 'NoSQL база данни', 'ВИСОК']
-  ];
-
-  function lookupMacLocal(mac) {
-    const clean = mac.trim().toUpperCase().replace(/-/g, ':');
-    const parts = clean.split(':');
-    if (parts.length < 3 || !/^[0-9A-F]{2}$/.test(parts[0])) return 'Невалиден MAC (пример: DC:A6:32:11:22:33).';
-    const prefix = parts.slice(0, 3).join(':');
-    const vendor = OUI_LOCAL[prefix] || 'Не е в локалната таблица';
-    const isRand = (parseInt(parts[0], 16) & 2) !== 0;
-    return [
-      `MAC префикс (OUI): ${prefix}`,
-      `Производител: ${vendor}`,
-      `Тип адрес: ${isRand ? 'Локално администриран / Рандомизиран (Privacy MAC на смартфон)' : 'Фабричен хардуерен MAC (Global OUI)'}`
-    ].join('\n');
+  // ========== OFFLINE TOTP 2FA & AES-256 VAULT ==========
+  let totpInterval = null;
+  function base32ToBytes(b32) {
+    const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    const clean = b32.toUpperCase().replace(/[^A-Z2-7]/g, '');
+    let bits = ''; for (const ch of clean) bits += alpha.indexOf(ch).toString(2).padStart(5, '0');
+    const out = []; for (let i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.slice(i, i + 8), 2));
+    return new Uint8Array(out);
   }
-
-  function lookupPortLocal(q) {
-    const s = q.trim().toLowerCase();
-    if (!s) return 'Въведи номер или име (напр. 445 или ssh).';
-    const hits = PORT_DB.filter(([num, name, desc]) =>
-      String(num) === s || name.toLowerCase().includes(s) || desc.toLowerCase().includes(s)
-    );
-    if (!hits.length) return `Няма съвпадение за "${q}" в локалната база.`;
-    return hits.map(([num, name, desc, risk]) => `• Порт ${num} (${name})\n  Описание: ${desc}\n  Риск: ${risk}`).join('\n\n');
+  async function computeTotp(secretB32) {
+    const keyBytes = base32ToBytes(secretB32);
+    if (!keyBytes.length) throw new Error('Невалиден Base32 ключ.');
+    const step = Math.floor(Date.now() / 30000);
+    const msg = new Uint8Array(8);
+    let tmp = step; for (let i = 7; i >= 0; i--) { msg[i] = tmp & 0xFF; tmp = Math.floor(tmp / 256); }
+    const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+    const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, msg));
+    const off = mac[mac.length - 1] & 0x0F;
+    const bin = ((mac[off] & 0x7F) << 24) | ((mac[off + 1] & 0xFF) << 16) | ((mac[off + 2] & 0xFF) << 8) | (mac[off + 3] & 0xFF);
+    return String(bin % 1000000).padStart(6, '0');
   }
-
-  $('btnMacLookup').addEventListener('click', () => { $('macResult').textContent = lookupMacLocal($('macInput').value); });
-  $('btnPortLookup').addEventListener('click', () => { $('portResult').textContent = lookupPortLocal($('portQuery').value); });
-
-  async function doWol(mac) {
-    $('wolResult').textContent = 'Изпращане на Magic Packet...';
+  async function tickTotp() {
+    const sec = $('totpSecret').value.trim(); if (!sec) return;
     try {
-      const d = await agentCall('/api/wol', 'POST', { mac }, 8000);
-      if (d.error) throw new Error(d.error);
-      const out = `✓ Magic Packet изпратен успешно към ${d.mac} (broadcast ${d.broadcast}:${d.port}).`;
-      $('wolResult').textContent = out;
-      log('Wake-on-LAN', d.mac);
-      return out;
-    } catch (e) {
-      const err = `Грешка (изисква агент): ${e.message}`;
-      $('wolResult').textContent = err;
-      return err;
+      const code = await computeTotp(sec);
+      const rem = 30 - (Math.floor(Date.now() / 1000) % 30);
+      $('totpCode').textContent = code.slice(0, 3) + ' ' + code.slice(3);
+      $('totpTimer').textContent = rem + 's';
+    } catch (e) { $('totpCode').textContent = 'ГРЕШЕН КЛЮЧ'; }
+  }
+  $('btnTotpGen').addEventListener('click', () => {
+    if (totpInterval) clearInterval(totpInterval);
+    tickTotp(); totpInterval = setInterval(tickTotp, 1000);
+  });
+
+  function getVault() { return store.get('nexus7_vault', store.get('nexus6_vault', [])); }
+  function renderVaultLocked() {
+    const items = getVault(); $('vaultCountBadge').textContent = `${items.length} ЗАПИСА`;
+    const list = $('vaultList'); list.innerHTML = '';
+    items.forEach((item) => {
+      const card = document.createElement('div'); card.className = 'dev-item';
+      card.innerHTML = `<div class="dev-top"><span class="dev-ip">🔒 ${item.title.replace(/</g, '&lt;')}</span><span class="badge">${item.date}</span></div><div class="dev-meta">Криптирано (AES-256-GCM)</div>`;
+      const bDel = document.createElement('button'); bDel.className = 'danger'; bDel.textContent = 'Изтрий';
+      bDel.addEventListener('click', () => { store.set('nexus7_vault', getVault().filter((x) => x.id !== item.id)); renderVaultLocked(); });
+      const btns = document.createElement('div'); btns.className = 'dev-btns'; btns.appendChild(bDel);
+      card.appendChild(btns); list.appendChild(card);
+    });
+  }
+  $('btnVaultAdd').addEventListener('click', async () => {
+    const m = $('vaultMaster').value, t = $('vaultTitle').value.trim(), s = $('vaultSecret').value;
+    if (!m || !t || !s) { $('vaultStatus').textContent = 'Попълни всички полета.'; return; }
+    const items = getVault(); items.unshift({ id: Date.now(), title: t, enc: await aesEncryptPack(s, m), date: new Date().toLocaleDateString('bg-BG') });
+    store.set('nexus7_vault', items); $('vaultTitle').value = ''; $('vaultSecret').value = '';
+    $('vaultStatus').textContent = `✓ Записът „${t}“ е криптиран.`; renderVaultLocked();
+  });
+  $('btnVaultUnlock').addEventListener('click', async () => {
+    const m = $('vaultMaster').value; if (!m) { $('vaultStatus').textContent = 'Въведи мастър парола.'; return; }
+    const items = getVault(), list = $('vaultList'); list.innerHTML = ''; let ok = 0;
+    for (const item of items) {
+      let plain = null; try { plain = await aesDecryptPack(item.enc, m); ok++; } catch (e) {}
+      const card = document.createElement('div'); card.className = 'dev-item';
+      const top = document.createElement('div'); top.className = 'dev-top';
+      const sp = document.createElement('span'); sp.className = 'dev-ip'; sp.textContent = (plain !== null ? '🔓 ' : '🔒 ') + item.title;
+      top.appendChild(sp);
+      const meta = document.createElement('div'); meta.className = 'dev-meta'; meta.textContent = plain !== null ? plain : 'Грешна парола.';
+      const btns = document.createElement('div'); btns.className = 'dev-btns';
+      if (plain !== null) { const bc = document.createElement('button'); bc.className = 'secondary'; bc.textContent = 'Копирай'; bc.addEventListener('click', () => copyText(plain, bc, 'Копирай', '✓')); btns.appendChild(bc); }
+      card.append(top, meta, btns); list.appendChild(card);
     }
+    $('vaultStatus').textContent = `Отключени: ${ok}/${items.length}`;
+  });
+
+  // ========== CRYPTO, STEGO, PASSWORD, HASH, LOOKUP ==========
+  let lastAes = '';
+  $('btnAesEnc').addEventListener('click', async () => { if ($('aesText').value && $('aesPass').value) { lastAes = await aesEncryptPack($('aesText').value, $('aesPass').value); $('aesResult').textContent = lastAes; } });
+  $('btnAesDec').addEventListener('click', async () => { try { lastAes = await aesDecryptPack($('aesText').value, $('aesPass').value); $('aesResult').textContent = lastAes; } catch (e) { $('aesResult').textContent = 'Грешна парола.'; } });
+  $('copyAes').addEventListener('click', () => copyText(lastAes, $('copyAes'), 'Копирай резултата', 'Копирано ✓'));
+
+  function decodeJwt(tok) {
+    const p = tok.trim().split('.'); if (p.length < 2) return 'Невалиден JWT.';
+    const dec = (s) => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return new TextDecoder().decode(b64ToBytes(s)); };
+    try { return JSON.stringify(JSON.parse(dec(p[0])), null, 2) + '\n\n' + JSON.stringify(JSON.parse(dec(p[1])), null, 2); } catch (e) { return 'Грешка.'; }
+  }
+  $('btnJwt').addEventListener('click', () => { $('jwtResult').textContent = decodeJwt($('jwtInput').value); });
+
+  const MORSE = { A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.',' ':'/' };
+  let lastCodec = '';
+  $('btnCodec').addEventListener('click', () => {
+    const v = $('codecInput').value, m = $('codecMode').value;
+    try {
+      let r = '';
+      if (m === 'b64e') r = bytesToB64(new TextEncoder().encode(v));
+      else if (m === 'b64d') r = new TextDecoder().decode(b64ToBytes(v));
+      else if (m === 'hexe') r = [...new TextEncoder().encode(v)].map((b) => b.toString(16).padStart(2, '0')).join(' ');
+      else if (m === 'hexd') r = new TextDecoder().decode(new Uint8Array(v.replace(/\s+/g, '').match(/.{1,2}/g).map((h) => parseInt(h, 16))));
+      else if (m === 'urle') r = encodeURIComponent(v);
+      else if (m === 'urld') r = decodeURIComponent(v);
+      else if (m === 'rot13') r = v.replace(/[a-zA-Z]/g, (c) => String.fromCharCode((c <= 'Z' ? 90 : 122) >= (c = c.charCodeAt(0) + 13) ? c : c - 26));
+      else if (m === 'bin') r = [...new TextEncoder().encode(v)].map((b) => b.toString(2).padStart(8, '0')).join(' ');
+      else if (m === 'morse') r = [...v.toUpperCase()].map((ch) => MORSE[ch] || ch).join(' ');
+      lastCodec = r; $('codecResult').textContent = r;
+    } catch (e) { $('codecResult').textContent = 'Невалиден вход.'; }
+  });
+  $('copyCodec').addEventListener('click', () => copyText(lastCodec, $('copyCodec'), 'Копирай', '✓'));
+
+  function loadImg(f) { return new Promise((res, rej) => { const u = URL.createObjectURL(f), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); res(i); }; i.onerror = () => rej(new Error('Грешка.')); i.src = u; }); }
+  $('btnStegoEncode').addEventListener('click', async () => {
+    const f = $('stegoEncFile').files[0], sec = $('stegoSecret').value; if (!f || !sec) return;
+    const img = await loadImg(f), c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+    const id = ctx.getImageData(0, 0, c.width, c.height), d = id.data;
+    const mb = new TextEncoder().encode(sec), pl = new Uint8Array(8 + mb.length);
+    pl.set([0x4E,0x58,0x53,0x54], 0); new DataView(pl.buffer).setUint32(4, mb.length, false); pl.set(mb, 8);
+    let bi = 0;
+    for (let i = 0; i < d.length && bi < pl.length * 8; i += 4) { d[i+3] = 255; for (let k = 0; k < 3 && bi < pl.length * 8; k++) { d[i+k] = (d[i+k] & 0xFE) | ((pl[bi>>3] >> (7 - (bi & 7))) & 1); bi++; } }
+    ctx.putImageData(id, 0, 0);
+    const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'nexus-stego.png'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    $('stegoEncResult').textContent = `✓ Скрити ${mb.length} байта в nexus-stego.png`;
+  });
+  $('btnStegoDecode').addEventListener('click', async () => {
+    const f = $('stegoDecFile').files[0]; if (!f) return;
+    const img = await loadImg(f), c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0); const d = ctx.getImageData(0, 0, c.width, c.height).data;
+    const rd = (sb, cnt) => { const o = new Uint8Array(cnt); for (let b = 0; b < cnt; b++) { let v = 0; for (let k = 0; k < 8; k++) { const bp = (sb+b)*8+k; v = (v<<1)|(d[Math.floor(bp/3)*4+(bp%3)]&1); } o[b] = v; } return o; };
+    const hdr = rd(0, 8);
+    if (hdr[0]!==0x4E||hdr[1]!==0x58||hdr[2]!==0x53||hdr[3]!==0x54) { $('stegoDecResult').textContent = '✗ Няма NEXUS стего подпис.'; return; }
+    $('stegoDecResult').textContent = '✓ Извлечено:\n\n' + new TextDecoder().decode(rd(8, new DataView(hdr.buffer).getUint32(4, false)));
+  });
+
+  let lastPass = '';
+  $('length').addEventListener('input', (e) => { $('plen').textContent = e.target.value; });
+  $('generate').addEventListener('click', () => {
+    let ch = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+    if ($('digits').checked) ch += '23456789'; if ($('symbols').checked) ch += '!@#$%^&*()-_=+[]{}?';
+    let p = ''; for (let i = 0; i < (Number($('length').value) || 20); i++) p += ch[rand(ch.length)];
+    lastPass = p; $('generated').textContent = p;
+  });
+  $('copyPass').addEventListener('click', () => copyText(lastPass, $('copyPass'), 'Копирай паролата', 'Копирано ✓'));
+  $('checkPass').addEventListener('click', () => {
+    const p = $('passInput').value; if (!p) return;
+    let pool = 0; if (/[a-z]/.test(p)) pool += 26; if (/[A-Z]/.test(p)) pool += 26; if (/[0-9]/.test(p)) pool += 10; if (/[^A-Za-z0-9]/.test(p)) pool += 32;
+    const ent = Math.round(p.length * Math.log2(Math.max(pool, 1)));
+    $('passResult').textContent = `Оценка: ${ent < 35 ? 'Слаба' : ent < 60 ? 'Средна' : ent < 85 ? 'Добра' : 'Много силна'} | Ентропия: ${ent} бита`;
+  });
+  $('checkHibp').addEventListener('click', async () => {
+    const p = $('passInput').value; if (!p) return;
+    $('passResult').textContent = 'Проверка в HIBP...';
+    const sha1 = (await digestHex(new TextEncoder().encode(p).buffer, 'SHA-1')).toUpperCase();
+    const txt = await (await fetch(`https://api.pwnedpasswords.com/range/${sha1.slice(0, 5)}`)).text();
+    const m = txt.split('\n').find((l) => l.startsWith(sha1.slice(5) + ':'));
+    $('passResult').textContent = m ? `⚠ ПРОБИТА ПАРОЛА! (${parseInt(m.split(':')[1], 10).toLocaleString('bg-BG')} пъти)` : '✓ Чиста (не е в HIBP).';
+  });
+
+  let lastHash = '';
+  $('hashTextBtn').addEventListener('click', async () => { lastHash = await digestHex(new TextEncoder().encode($('hashText').value).buffer, $('hashAlgo').value); $('hashTextResult').textContent = lastHash; });
+  $('copyHashBtn').addEventListener('click', () => copyText(lastHash, $('copyHashBtn'), 'Копирай хеша', '✓'));
+
+  const MAGIC = [['89 50 4E 47','PNG',['png']],['FF D8 FF','JPEG',['jpg','jpeg']],['25 50 44 46','PDF',['pdf']],['50 4B 03 04','ZIP/DOCX/APK',['zip','docx','xlsx','apk']],['4D 5A','Windows EXE',['exe','dll']],['7F 45 4C 46','Linux ELF',['elf','bin']]];
+  $('inspectFile').addEventListener('click', async () => {
+    const f = $('fileInput').files[0]; if (!f) return;
+    const buf = await f.arrayBuffer(), h = await digestHex(buf, 'SHA-256');
+    const sig = [...new Uint8Array(buf.slice(0, 8))].map((x) => x.toString(16).padStart(2, '0')).join(' ').toUpperCase();
+    const hit = MAGIC.find(([p]) => sig.startsWith(p));
+    $('fileResult').textContent = `Име: ${f.name} (${(f.size / 1024).toFixed(2)} KB)\nMagic Bytes: ${sig}\nТип: ${hit ? hit[1] : 'Друг'}\nSHA-256: ${h}`;
+  });
+  $('analyzeUrl').addEventListener('click', () => {
+    const inp = $('urlInput').value.trim(); if (!inp) return;
+    try {
+      const u = new URL(/^https?:\/\//i.test(inp) ? inp : 'https://' + inp), host = u.hostname.toLowerCase(), fl = [];
+      if (u.protocol !== 'https:') fl.push('Не е HTTPS');
+      if (u.username || u.password) fl.push('Съдържа @ credentials');
+      if (host.includes('xn--')) fl.push('Punycode IDN');
+      if (/(login|verify|secure|bank|wallet)/i.test(host)) fl.push('Фишинг думи');
+      $('urlResult').textContent = (fl.length ? `⚠ ${fl.join(', ')}\n\n` : '✓ Няма очевидни рискове.\n\n') + `Домейн: ${host}\nПът: ${u.pathname}`;
+    } catch (e) { $('urlResult').textContent = 'Невалиден URL.'; }
+  });
+
+  const OUI_LOCAL = { '14:CC:20':'TP-Link','50:C7:BF':'TP-Link','60:32:B1':'TP-Link','DC:A6:32':'Raspberry Pi','24:0A:C4':'Espressif (IoT)','28:6C:07':'Xiaomi','00:1B:63':'Apple','00:12:FB':'Samsung','48:46:FB':'Huawei/Honor','B4:EF:39':'Honor','1C:77:F6':'OPPO','3C:97:0E':'Lenovo','00:80:77':'Brother' };
+  const PORT_DB = [[21,'FTP','Висок'],[22,'SSH','Нисък'],[23,'Telnet','Критичен'],[53,'DNS','Среден'],[80,'HTTP','Среден'],[443,'HTTPS','Нисък'],[445,'SMB','Критичен'],[554,'RTSP Камера','Висок'],[1883,'MQTT','Висок'],[2222,'Honeypot/SSH','Среден'],[3389,'RDP','Критичен'],[5555,'ADB','Критичен'],[8787,'NEXUS Agent','Нисък'],[9050,'Tor SOCKS5','Нисък'],[9100,'Принтер','Среден']];
+  $('btnMacLookup').addEventListener('click', () => {
+    const parts = $('macInput').value.trim().toUpperCase().replace(/-/g, ':').split(':');
+    if (parts.length < 3 || !/^[0-9A-F]{2}$/.test(parts[0])) { $('macResult').textContent = 'Невалиден MAC.'; return; }
+    const p = parts.slice(0, 3).join(':');
+    $('macResult').textContent = `OUI: ${p}\nПроизводител: ${OUI_LOCAL[p] || 'Неизвестен'}\nТип: ${(parseInt(parts[0], 16) & 2) ? 'Рандомизиран Privacy MAC' : 'Фабричен MAC'}`;
+  });
+  $('btnPortLookup').addEventListener('click', () => {
+    const s = $('portQuery').value.trim().toLowerCase();
+    const hits = PORT_DB.filter(([n, nm]) => String(n) === s || nm.toLowerCase().includes(s));
+    $('portResult').textContent = hits.length ? hits.map(([n, nm, r]) => `• ${n} (${nm}) — Риск: ${r}`).join('\n') : 'Няма съвпадение.';
+  });
+  async function doWol(mac) {
+    try { const d = await agentCall('/api/wol', 'POST', { mac }, 8000); return $('wolResult').textContent = d.error ? '✗ ' + d.error : `✓ Magic Packet → ${d.mac}`; }
+    catch (e) { return $('wolResult').textContent = 'Изисква агент: ' + e.message; }
   }
   $('btnWolSend').addEventListener('click', () => doWol($('wolMac').value));
 
-  // ========== TERMINAL 5.0 (WITH HISTORY) ==========
-  const cmdHistory = [];
-  let cmdHistIdx = -1;
+  $('exportHistory').addEventListener('click', () => {
+    const b = new Blob([JSON.stringify(hist, null, 2)], { type: 'application/json' });
+    const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = 'nexus-7-report.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(u), 1000);
+  });
+  $('clearHistory').addEventListener('click', () => { if (confirm('Изтриване?')) { hist = []; store.remove('nexus7_history'); renderHist(); } });
 
-  function termPrint(text) {
-    const el = $('termOut');
-    el.textContent += '\n' + text;
-    el.scrollTop = el.scrollHeight;
-  }
-
+  // ========== NEXUS SHELL 7.0 ==========
+  const cmdHistory = []; let cmdHistIdx = -1;
+  function termPrint(t) { const el = $('termOut'); el.textContent += '\n' + t; el.scrollTop = el.scrollHeight; }
   async function execCommand(rawCmd) {
-    const cmdLine = rawCmd.trim();
-    if (!cmdLine) return;
-    cmdHistory.unshift(cmdLine);
-    cmdHistIdx = -1;
+    const cmdLine = rawCmd.trim(); if (!cmdLine) return;
+    cmdHistory.unshift(cmdLine); cmdHistIdx = -1;
     termPrint(`\nnexus$ ${cmdLine}`);
-    const parts = cmdLine.split(/\s+/);
-    const cmd = parts[0].toLowerCase();
-    const arg = parts.slice(1).join(' ');
+    const parts = cmdLine.split(/\s+/), cmd = parts[0].toLowerCase(), arg = parts.slice(1).join(' ');
 
-    if (cmd === 'clear') { $('termOut').textContent = 'NEXUS SHELL 5.0 — изчистено.'; return; }
+    if (cmd === 'clear') { $('termOut').textContent = 'NEXUS SHELL 7.0 — изчистено.'; return; }
+    if (cmd === 'stealth') { enterStealth(); return; }
     if (cmd === 'help') {
       termPrint([
-        'АГЕНТ КОМАНДИ (изискват nexus-agent.py):',
-        '  agent                - Проверка на връзката с агента',
-        '  lan [subnet]         - Сканирай всички устройства в Wi-Fi',
-        '  nmap <ip> [ports]    - Реален Nmap / TCP порт скенер',
-        '  trace <host>         - Traceroute по маршрута',
-        '  ssl <domain>         - Инспекция на SSL/TLS сертификат',
-        '  headers <url>        - Одит на HTTP Security Headers',
-        '  wol <MAC>            - Изпрати Wake-on-LAN пакет',
+        'STEALTH & DEFENSE (v7.0):',
+        '  passive <ip|dom>           - 0-пакетен Shodan InternetDB & CVE скан',
+        '  osint <url> [tor]          - Web OSINT Harvester (имейли/форми/API)',
+        '  arp                        - ARP Spoofing / MITM детектор в Wi-Fi',
+        '  honeypot start|stop|status - Локален капан за скенери',
+        '  stealth                    - Мигновено скриване (Калкулатор, код 7331=)',
         '',
-        'WEB / ОФЛАЙН КОМАНДИ:',
-        '  ip                   - Външно IP, ISP и ASN',
-        '  dns <domain> [type]  - DoH DNS скан',
-        '  whois <domain|ip>    - WHOIS / RDAP справка',
-        '  ping <url>           - 4x HTTP латентност проби',
-        '  cidr <ip/prefix>     - Subnet калкулатор',
-        '  mac <MAC>            - Разпознай производител по MAC',
-        '  port <num|name>      - Справка за порт и риск',
-        '  hash <text>          - SHA-256 хеш',
-        '  jwt <token>          - Декодирай JWT',
-        '  b64e / b64d <text>   - Base64 кодиране/декодиране',
-        '  pass [len]           - Генерирай силна парола',
-        '  sys / clear          - Системна информация / изчистване'
+        'TOR, NMAP & RECON:',
+        '  tor start [de|nl|ch|us] / tor newnym / tor stop',
+        '  agent / lan [subnet] / nmap <ip> [ports] / trace / ssl / headers / wol',
+        '  ip / speed / geo <ip> / subs <dom> / dns <dom> / whois / cidr / pass / clear'
       ].join('\n'));
       return;
     }
+    if (cmd === 'passive') { termPrint(await doPassiveScan(parts[1] || '1.1.1.1')); return; }
+    if (cmd === 'osint') { termPrint(await doOsintHarvest(parts[1] || 'https://example.com', parts[2] === 'tor')); return; }
+    if (cmd === 'arp') { termPrint(await doArpGuard()); return; }
+    if (cmd === 'honeypot') { termPrint(await doHpAction((parts[1] || 'logs').toLowerCase())); return; }
     if (cmd === 'agent') { termPrint(await checkAgent(false)); return; }
-    if (cmd === 'lan') {
-      if (parts[1]) $('wifiSubnet').value = parts[1];
-      termPrint('Сканиране на Wi-Fi мрежата...');
-      termPrint(await runWifiScan());
+    if (cmd === 'tor') {
+      const sub = (parts[1] || 'status').toLowerCase();
+      if (sub === 'start') termPrint(await doTorStart(parts[2] || 'auto'));
+      else if (sub === 'newnym') termPrint(await doTorNewnym());
+      else if (sub === 'stop') termPrint(await doTorStop());
+      else { try { termPrint(formatTorReply(await agentCall('/api/tor/status', 'GET', null, 18000))); } catch (e) { termPrint(e.message); } }
       return;
     }
-    if (cmd === 'nmap') {
-      if (!parts[1]) { termPrint('Използване: nmap 192.168.1.1 [22,80,443]'); return; }
-      termPrint('Сканиране на портове...');
-      termPrint(await runNmapScan(parts[1], parts[2] || ''));
-      return;
-    }
+    if (cmd === 'lan') { if (parts[1]) $('wifiSubnet').value = parts[1]; termPrint(await runWifiScan()); return; }
+    if (cmd === 'nmap') { termPrint(await runNmapScan(parts[1] || '192.168.0.1', parts[2] || '')); return; }
+    if (cmd === 'geo') { termPrint(await doGeoLookup(parts[1] || '8.8.8.8')); return; }
+    if (cmd === 'subs') { termPrint(await doSubdomainScan(parts[1] || 'github.com')); return; }
+    if (cmd === 'speed') { termPrint(await runSpeedTest()); return; }
     if (cmd === 'trace') { termPrint(await doTraceroute(parts[1] || '1.1.1.1')); return; }
     if (cmd === 'ssl') { termPrint(await doSslInspect(parts[1] || 'github.com')); return; }
     if (cmd === 'headers') { termPrint(await doHeadersAudit(parts[1] || 'https://github.com')); return; }
@@ -1441,429 +1791,30 @@ python nexus-agent.py</div>
     if (cmd === 'wol') { termPrint(await doWol(parts[1] || '')); return; }
     if (cmd === 'ip') { termPrint(await fetchPublicIpInfo()); return; }
     if (cmd === 'dns') { termPrint(await runDnsLookup(parts[1] || 'github.com', (parts[2] || 'ALL').toUpperCase())); return; }
-    if (cmd === 'ping') {
-      const t = parts[1] || 'https://1.1.1.1/cdn-cgi/trace';
-      for (let i = 1; i <= 4; i++) {
-        const ms = await measureOnce(t);
-        termPrint(`  #${i}: ${ms >= 0 ? ms + ' ms' : 'TIMEOUT'}`);
-      }
-      return;
-    }
-    if (cmd === 'cidr') { termPrint(calcCidr(arg || '192.168.1.0/24')); return; }
-    if (cmd === 'mac') { termPrint(lookupMacLocal(arg)); return; }
-    if (cmd === 'port') { termPrint(lookupPortLocal(arg)); return; }
-    if (cmd === 'hash') {
-      try { termPrint('SHA-256: ' + await digestHex(new TextEncoder().encode(arg).buffer)); }
-      catch (e) { termPrint(e.message); }
-      return;
-    }
-    if (cmd === 'jwt') { termPrint(decodeJwt(arg)); return; }
-    if (cmd === 'b64e') { termPrint(bytesToB64(new TextEncoder().encode(arg))); return; }
-    if (cmd === 'b64d') {
-      try { termPrint(new TextDecoder().decode(b64ToBytes(arg))); } catch (e) { termPrint('Невалиден Base64.'); }
-      return;
-    }
+    if (cmd === 'cidr') { termPrint(calcCidr(arg || '192.168.0.0/24')); return; }
     if (cmd === 'pass') {
       const len = Math.min(64, Math.max(8, parseInt(parts[1], 10) || 20));
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=';
-      let p = '';
-      for (let i = 0; i < len; i++) p += chars[rand(chars.length)];
-      termPrint(p);
-      return;
-    }
-    if (cmd === 'sys') {
-      termPrint(`Онлайн: ${navigator.onLine} | Агент: ${agentOnline ? 'OK' : 'OFF'} | CPU: ${navigator.hardwareConcurrency || '—'} | Екран: ${screen.width}x${screen.height}`);
-      return;
+      const ch = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=';
+      let p = ''; for (let i = 0; i < len; i++) p += ch[rand(ch.length)]; termPrint(p); return;
     }
     termPrint(`Непозната команда: "${cmd}". Напиши "help".`);
   }
-
-  $('termRun').addEventListener('click', () => {
-    const v = $('termInput').value; $('termInput').value = ''; execCommand(v);
-  });
+  $('termRun').addEventListener('click', () => { const v = $('termInput').value; $('termInput').value = ''; execCommand(v); });
   $('termInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      const v = $('termInput').value; $('termInput').value = ''; execCommand(v);
-    } else if (e.key === 'ArrowUp' && cmdHistory.length) {
-      e.preventDefault();
-      cmdHistIdx = Math.min(cmdHistIdx + 1, cmdHistory.length - 1);
-      $('termInput').value = cmdHistory[cmdHistIdx];
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      cmdHistIdx = Math.max(cmdHistIdx - 1, -1);
-      $('termInput').value = cmdHistIdx >= 0 ? cmdHistory[cmdHistIdx] : '';
-    }
+    if (e.key === 'Enter') { const v = $('termInput').value; $('termInput').value = ''; execCommand(v); }
+    else if (e.key === 'ArrowUp' && cmdHistory.length) { e.preventDefault(); cmdHistIdx = Math.min(cmdHistIdx + 1, cmdHistory.length - 1); $('termInput').value = cmdHistory[cmdHistIdx]; }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); cmdHistIdx = Math.max(cmdHistIdx - 1, -1); $('termInput').value = cmdHistIdx >= 0 ? cmdHistory[cmdHistIdx] : ''; }
   });
-  document.querySelectorAll('[data-cmd]').forEach((b) => {
-    b.addEventListener('click', () => execCommand(b.dataset.cmd));
-  });
-
-  // ========== CRYPTO, JWT & MULTI-CODEC ==========
-  let lastAes = '';
-  async function deriveAesKey(password, salt) {
-    const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
-    return crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
-      baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
-    );
-  }
-
-  $('btnAesEnc').addEventListener('click', async () => {
-    const txt = $('aesText').value, pass = $('aesPass').value;
-    if (!txt || !pass) { $('aesResult').textContent = 'Въведи текст и ключ.'; return; }
-    try {
-      const salt = crypto.getRandomValues(new Uint8Array(16));
-      const iv = crypto.getRandomValues(new Uint8Array(12));
-      const key = await deriveAesKey(pass, salt);
-      const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(txt)));
-      const pack = new Uint8Array(28 + cipher.length);
-      pack.set(salt, 0); pack.set(iv, 16); pack.set(cipher, 28);
-      lastAes = 'NX4:' + bytesToB64(pack);
-      $('aesResult').textContent = lastAes;
-      log('AES-256', 'Криптиран пакет.');
-    } catch (e) { $('aesResult').textContent = 'Грешка (изисква HTTPS/localhost).'; }
-  });
-
-  $('btnAesDec').addEventListener('click', async () => {
-    const raw = $('aesText').value.trim().replace(/^NX4:/, ''), pass = $('aesPass').value;
-    if (!raw || !pass) { $('aesResult').textContent = 'Въведи шифрован пакет и ключ.'; return; }
-    try {
-      const pack = b64ToBytes(raw);
-      const key = await deriveAesKey(pass, pack.slice(0, 16));
-      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: pack.slice(16, 28) }, key, pack.slice(28));
-      lastAes = new TextDecoder().decode(plain);
-      $('aesResult').textContent = lastAes;
-    } catch (e) { $('aesResult').textContent = 'Грешна парола или повреден пакет.'; }
-  });
-  $('copyAes').addEventListener('click', () => { if (lastAes) copyText(lastAes, $('copyAes'), 'Копирай резултата', 'Копирано ✓'); });
-
-  function decodeJwt(token) {
-    const parts = token.trim().split('.');
-    if (parts.length < 2) return 'Невалиден JWT.';
-    const b64u = (s) => {
-      s = s.replace(/-/g, '+').replace(/_/g, '/');
-      while (s.length % 4) s += '=';
-      return new TextDecoder().decode(b64ToBytes(s));
-    };
-    try {
-      const hdr = JSON.parse(b64u(parts[0])), pay = JSON.parse(b64u(parts[1]));
-      const notes = [];
-      if ((hdr.alg || '').toLowerCase() === 'none') notes.push('⚠ КРИТИЧНО: alg е "none"!');
-      if (pay.exp) {
-        const expDate = new Date(pay.exp * 1000);
-        notes.push(`${Date.now() > pay.exp * 1000 ? '⚠ ИЗТЕКЪЛ' : '✓ ВАЛИДЕН ДО'}: ${expDate.toLocaleString('bg-BG')}`);
-      }
-      return [notes.join('\n'), '--- HEADER ---', JSON.stringify(hdr, null, 2), '--- PAYLOAD ---', JSON.stringify(pay, null, 2)].filter(Boolean).join('\n');
-    } catch (e) { return 'Неуспешно декодиране на JWT.'; }
-  }
-  $('btnJwt').addEventListener('click', () => { $('jwtResult').textContent = decodeJwt($('jwtInput').value); });
-
-  const MORSE = {
-    A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',
-    N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',
-    0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.',' ':'/'
-  };
-  let lastCodec = '';
-  $('btnCodec').addEventListener('click', () => {
-    const val = $('codecInput').value, mode = $('codecMode').value;
-    try {
-      let res = '';
-      if (mode === 'b64e') res = bytesToB64(new TextEncoder().encode(val));
-      else if (mode === 'b64d') res = new TextDecoder().decode(b64ToBytes(val));
-      else if (mode === 'hexe') res = [...new TextEncoder().encode(val)].map((b) => b.toString(16).padStart(2, '0')).join(' ');
-      else if (mode === 'hexd') {
-        const clean = val.replace(/\s+/g, '');
-        res = new TextDecoder().decode(new Uint8Array(clean.match(/.{1,2}/g).map((h) => parseInt(h, 16))));
-      }
-      else if (mode === 'urle') res = encodeURIComponent(val);
-      else if (mode === 'urld') res = decodeURIComponent(val);
-      else if (mode === 'rot13') res = val.replace(/[a-zA-Z]/g, (c) => String.fromCharCode((c <= 'Z' ? 90 : 122) >= (c = c.charCodeAt(0) + 13) ? c : c - 26));
-      else if (mode === 'bin') res = [...new TextEncoder().encode(val)].map((b) => b.toString(2).padStart(8, '0')).join(' ');
-      else if (mode === 'morse') res = [...val.toUpperCase()].map((ch) => MORSE[ch] || ch).join(' ');
-      lastCodec = res;
-      $('codecResult').textContent = res;
-    } catch (e) { $('codecResult').textContent = 'Невалиден вход.'; }
-  });
-  $('copyCodec').addEventListener('click', () => { if (lastCodec) copyText(lastCodec, $('copyCodec'), 'Копирай резултата', 'Копирано ✓'); });
-
-  // ========== STEGANOGRAPHY LAB (PNG LSB) ==========
-  function loadImageFile(file) {
-    return new Promise((resolve, reject) => {
-      const url = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Невалидно изображение.')); };
-      img.src = url;
-    });
-  }
-
-  $('btnStegoEncode').addEventListener('click', async () => {
-    const file = $('stegoEncFile').files[0];
-    const secret = $('stegoSecret').value;
-    if (!file || !secret) { $('stegoEncResult').textContent = 'Избери снимка и въведи тайно съобщение.'; return; }
-    try {
-      const img = await loadImageFile(file);
-      const canvas = document.createElement('canvas');
-      canvas.width = img.width; canvas.height = img.height;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const d = imgData.data;
-
-      const msgBytes = new TextEncoder().encode(secret);
-      const payload = new Uint8Array(8 + msgBytes.length);
-      payload.set([0x4E, 0x58, 0x53, 0x54], 0); // "NXST"
-      const dv = new DataView(payload.buffer);
-      dv.setUint32(4, msgBytes.length, false);
-      payload.set(msgBytes, 8);
-
-      const maxBits = (d.length / 4) * 3;
-      if (payload.length * 8 > maxBits) {
-        $('stegoEncResult').textContent = 'Съобщението е твърде дълго за тази снимка.';
-        return;
-      }
-
-      let bitIdx = 0;
-      for (let i = 0; i < d.length && bitIdx < payload.length * 8; i += 4) {
-        d[i + 3] = 255; // opaque alpha prevents premultiplication loss
-        for (let c = 0; c < 3 && bitIdx < payload.length * 8; c++) {
-          const byteVal = payload[bitIdx >> 3];
-          const bit = (byteVal >> (7 - (bitIdx & 7))) & 1;
-          d[i + c] = (d[i + c] & 0xFE) | bit;
-          bitIdx++;
-        }
-      }
-      ctx.putImageData(imgData, 0, 0);
-      const pngUrl = canvas.toDataURL('image/png');
-      const a = document.createElement('a');
-      a.href = pngUrl;
-      a.download = 'nexus-stego.png';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      $('stegoEncResult').textContent = `✓ Готово! Скрити са ${msgBytes.length} байта в nexus-stego.png (${canvas.width}x${canvas.height}).`;
-      log('Stego Encode', `${msgBytes.length} байта в PNG`);
-    } catch (e) { $('stegoEncResult').textContent = 'Грешка: ' + e.message; }
-  });
-
-  $('btnStegoDecode').addEventListener('click', async () => {
-    const file = $('stegoDecFile').files[0];
-    if (!file) { $('stegoDecResult').textContent = 'Избери PNG файл.'; return; }
-    try {
-      const img = await loadImageFile(file);
-      const canvas = document.createElement('canvas');
-      canvas.width = img.width; canvas.height = img.height;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-      const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-
-      function readBytes(startByte, count) {
-        const out = new Uint8Array(count);
-        for (let b = 0; b < count; b++) {
-          let val = 0;
-          for (let k = 0; k < 8; k++) {
-            const bitPos = (startByte + b) * 8 + k;
-            const px = Math.floor(bitPos / 3);
-            const ch = bitPos % 3;
-            const bit = d[px * 4 + ch] & 1;
-            val = (val << 1) | bit;
-          }
-          out[b] = val;
-        }
-        return out;
-      }
-
-      const header = readBytes(0, 8);
-      if (header[0] !== 0x4E || header[1] !== 0x58 || header[2] !== 0x53 || header[3] !== 0x54) {
-        $('stegoDecResult').textContent = '✗ Не е открит NEXUS стего подпис (NXST) в този PNG.';
-        return;
-      }
-      const len = new DataView(header.buffer).getUint32(4, false);
-      const maxBytes = Math.floor(((d.length / 4) * 3) / 8) - 8;
-      if (len <= 0 || len > maxBytes) {
-        $('stegoDecResult').textContent = '✗ Повредени стего данни.';
-        return;
-      }
-      const msg = new TextDecoder().decode(readBytes(8, len));
-      $('stegoDecResult').textContent = `✓ Извлечено съобщение (${len} байта):\n\n${msg}`;
-      log('Stego Decode', `Извлечени ${len} байта`);
-    } catch (e) { $('stegoDecResult').textContent = 'Грешка: ' + e.message; }
-  });
-
-  // ========== PASSWORD & HIBP K-ANONYMITY ==========
-  let lastPass = '';
-  $('length').addEventListener('input', (e) => { $('plen').textContent = e.target.value; });
-  $('generate').addEventListener('click', () => {
-    let chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
-    if ($('digits').checked) chars += '23456789';
-    if ($('symbols').checked) chars += '!@#$%^&*()-_=+[]{}?';
-    const len = Number($('length').value) || 20;
-    let p = '';
-    for (let i = 0; i < len; i++) p += chars[rand(chars.length)];
-    lastPass = p;
-    $('generated').textContent = p;
-    log('Password Lab', `Генерирана парола (${len} знака).`);
-  });
-  $('copyPass').addEventListener('click', () => { if (lastPass) copyText(lastPass, $('copyPass'), 'Копирай паролата', 'Копирано ✓'); });
-
-  $('checkPass').addEventListener('click', () => {
-    const p = $('passInput').value;
-    if (!p) { $('passResult').textContent = 'Въведи парола.'; return; }
-    let pool = 0;
-    if (/[a-z]/.test(p)) pool += 26;
-    if (/[A-Z]/.test(p)) pool += 26;
-    if (/[0-9]/.test(p)) pool += 10;
-    if (/[^A-Za-z0-9]/.test(p)) pool += 32;
-    const entropy = Math.round(p.length * Math.log2(Math.max(pool, 1)));
-    const secs = Math.pow(2, entropy) / 1e10;
-    const crack = secs < 1 ? 'мигновено'
-      : secs < 60 ? Math.round(secs) + ' сек'
-      : secs < 3600 ? Math.round(secs / 60) + ' мин'
-      : secs < 86400 ? Math.round(secs / 3600) + ' часа'
-      : secs < 31536000 ? Math.round(secs / 86400) + ' дни'
-      : secs < 31536000000 ? Math.round(secs / 31536000) + ' години' : 'векове+';
-    const rating = entropy < 35 ? 'Слаба' : entropy < 60 ? 'Средна' : entropy < 85 ? 'Добра' : 'Много силна';
-    $('passResult').textContent = `Оценка: ${rating}\nЕнтропия: ${entropy} бита | Дължина: ${p.length}\nBrute-force (10 млрд/сек): ${crack}`;
-  });
-
-  $('checkHibp').addEventListener('click', async () => {
-    const p = $('passInput').value;
-    if (!p) { $('passResult').textContent = 'Въведи парола за проверка.'; return; }
-    $('passResult').textContent = 'Проверка в Have I Been Pwned (k-Anonymity)...';
-    try {
-      const sha1 = (await digestHex(new TextEncoder().encode(p).buffer, 'SHA-1')).toUpperCase();
-      const prefix = sha1.slice(0, 5), suffix = sha1.slice(5);
-      const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const text = await res.text();
-      const match = text.split('\n').find((line) => line.startsWith(suffix + ':'));
-      if (match) {
-        const count = parseInt(match.split(':')[1], 10);
-        $('passResult').textContent = `⚠ КОМПРОМЕТИРАНА ПАРОЛА!\nОткрита е ${count.toLocaleString('bg-BG')} пъти в публични пробиви на данни. НЕ я използвай!`;
-      } else {
-        $('passResult').textContent = '✓ Добра новина! Паролата НЕ е открита в базата с известни пробиви (HIBP).';
-      }
-      log('HIBP Check', match ? 'Открита в пробив' : 'Чиста');
-    } catch (e) { $('passResult').textContent = 'Грешка при HIBP проверката: ' + e.message; }
-  });
-
-  // ========== HASH, URL, FILE, PRIVACY, REPORTS ==========
-  let lastHash = '';
-  $('hashTextBtn').addEventListener('click', async () => {
-    try {
-      const algo = $('hashAlgo').value;
-      const h = await digestHex(new TextEncoder().encode($('hashText').value).buffer, algo);
-      lastHash = h;
-      $('hashTextResult').textContent = `${algo}:\n${h}`;
-    } catch (e) { $('hashTextResult').textContent = e.message; }
-  });
-  $('copyHashBtn').addEventListener('click', () => { if (lastHash) copyText(lastHash, $('copyHashBtn'), 'Копирай хеша', 'Копирано ✓'); });
-  $('hashFileBtn').addEventListener('click', async () => {
-    const f = $('hashFile').files[0];
-    if (!f) { $('hashFileResult').textContent = 'Избери файл.'; return; }
-    try {
-      const h = await digestHex(await f.arrayBuffer(), 'SHA-256');
-      $('hashFileResult').textContent = `${f.name}\n${f.size.toLocaleString('bg-BG')} байта\nSHA-256: ${h}`;
-    } catch (e) { $('hashFileResult').textContent = e.message; }
-  });
-
-  let analyzedHost = '';
-  $('analyzeUrl').addEventListener('click', () => {
-    const input = $('urlInput').value.trim();
-    if (!input) { $('urlResult').textContent = 'Въведи URL.'; return; }
-    try {
-      const raw = /^https?:\/\//i.test(input) ? input : 'https://' + input;
-      const u = new URL(raw);
-      const host = u.hostname.toLowerCase();
-      analyzedHost = host;
-      const flags = [];
-      if (u.protocol !== 'https:') flags.push('Не използва HTTPS.');
-      if (u.username || u.password) flags.push('Съдържа потребител/парола преди @.');
-      if (host.includes('xn--')) flags.push('Съдържа Punycode (IDN).');
-      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) flags.push('Директен IPv4 адрес.');
-      if (host.split('.').length > 4) flags.push('Много поддомейни.');
-      if (/(login|verify|account|secure|update|wallet|password|bank)/i.test(host)) flags.push('Фишинг ключови думи в домейна.');
-      $('urlResult').textContent = (flags.length ? `⚠ ПРЕДУПРЕЖДЕНИЯ (${flags.length})\n• ${flags.join('\n• ')}\n\n` : '✓ Няма очевидни рискове.\n\n') +
-        `Домейн: ${host}\nПротокол: ${u.protocol.replace(':', '')}\nПът: ${u.pathname}\nПараметри: ${Array.from(u.searchParams.keys()).length}`;
-    } catch (e) { $('urlResult').textContent = 'Невалиден URL.'; }
-  });
-  $('copyHost').addEventListener('click', () => { if (analyzedHost) copyText(analyzedHost, $('copyHost'), 'Копирай домейна', 'Копирано ✓'); });
-
-  const MAGIC = [
-    ['89 50 4E 47', 'PNG изображение', ['png']],
-    ['FF D8 FF', 'JPEG изображение', ['jpg', 'jpeg']],
-    ['47 49 46 38', 'GIF изображение', ['gif']],
-    ['25 50 44 46', 'PDF документ', ['pdf']],
-    ['50 4B 03 04', 'ZIP / DOCX / XLSX / APK', ['zip', 'docx', 'xlsx', 'pptx', 'apk', 'jar']],
-    ['52 61 72 21', 'RAR архив', ['rar']],
-    ['4D 5A', 'Windows EXE/DLL', ['exe', 'dll', 'scr']],
-    ['7F 45 4C 46', 'Linux ELF', ['elf', 'so', 'bin']]
-  ];
-  $('inspectFile').addEventListener('click', async () => {
-    const f = $('fileInput').files[0];
-    if (!f) { $('fileResult').textContent = 'Избери файл.'; return; }
-    try {
-      const buf = await f.arrayBuffer();
-      const h = await digestHex(buf, 'SHA-256');
-      const ext = f.name.includes('.') ? f.name.split('.').pop().toLowerCase() : 'няма';
-      const sig = [...new Uint8Array(buf.slice(0, 8))].map((x) => x.toString(16).padStart(2, '0')).join(' ').toUpperCase();
-      const hit = MAGIC.find(([p]) => sig.startsWith(p));
-      const mismatch = hit && ext !== 'няма' && !hit[2].includes(ext);
-      $('fileResult').textContent = [
-        `Име: ${f.name} | Размер: ${(f.size / 1024).toFixed(2)} KB`,
-        `Разширение: .${ext} | MIME: ${f.type || 'неизвестен'}`,
-        `Първи байтове: ${sig}`,
-        `Тип по подпис: ${hit ? hit[1] : 'Текстов / неразпознат'}`,
-        mismatch ? `⚠ ВНИМАНИЕ: Разширението (.${ext}) НЕ отговаря на подписа!` : '✓ Подписът съответства.',
-        `SHA-256: ${h}`
-      ].join('\n');
-    } catch (e) { $('fileResult').textContent = 'Грешка.'; }
-  });
-
-  function privacy() {
-    $('privacyResult').textContent = [
-      `Платформа: ${navigator.platform || '—'} | Език: ${navigator.language}`,
-      `Онлайн: ${navigator.onLine ? 'Да' : 'Не'} | HTTPS: ${window.isSecureContext ? 'Да' : 'Не'}`,
-      `Екран: ${screen.width}x${screen.height} | CPU ядра: ${navigator.hardwareConcurrency || '—'}`,
-      `User-Agent: ${navigator.userAgent}`
-    ].join('\n');
-  }
-
-  const savedAudit = store.get('nexus5_audit', []);
-  document.querySelectorAll('.audit').forEach((cb, i) => { if (savedAudit[i]) cb.checked = true; });
-  $('saveAudit').addEventListener('click', () => {
-    const checks = [...document.querySelectorAll('.audit')].map((cb) => cb.checked);
-    store.set('nexus5_audit', checks);
-    $('auditResult').textContent = `Изпълнени проверки: ${checks.filter(Boolean).length}/${checks.length} (запазено)`;
-  });
-
-  $('exportHistory').addEventListener('click', () => {
-    const b = new Blob([JSON.stringify(hist, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(b);
-    const a = document.createElement('a'); a.href = url; a.download = 'nexus-netops-5-report.json';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
-  $('clearHistory').addEventListener('click', () => {
-    if (confirm('Да изтрия ли историята?')) { hist = []; store.remove('nexus5_history'); renderHist(); }
-  });
+  document.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => execCommand(b.dataset.cmd)));
 
   // PWA
   let deferredPrompt = null;
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault(); deferredPrompt = e; $('installBox').classList.add('show');
-  });
-  $('installBtn').addEventListener('click', async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    try { await deferredPrompt.userChoice; } catch (e) {}
-    deferredPrompt = null; $('installBox').classList.remove('show');
-  });
-  if ('serviceWorker' in navigator && window.isSecureContext) {
-    navigator.serviceWorker.register('./nexus-sw.js').catch(() => {});
-  }
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installBox').classList.add('show'); });
+  $('installBtn').addEventListener('click', async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); try { await deferredPrompt.userChoice; } catch (e) {} deferredPrompt = null; $('installBox').classList.remove('show'); });
+  if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('./nexus-sw.js').catch(() => {});
 
   renderHist();
-  privacy();
-  // Auto-check local agent silently on startup
+  renderVaultLocked();
   checkAgent(true);
 })();
 </script>
